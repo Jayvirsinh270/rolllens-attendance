@@ -1,0 +1,27 @@
+# RollLens — Python Dependencies (Active Stack)
+# Install with: pip install -r requirements.txt
+#
+# Note: Non-Python prerequisites required to run the full portal:
+#   - PostgreSQL (database)
+#   - Rust / Cargo (builds rust_gateway/ using rust_gateway/Cargo.toml)
+
+# FastAPI Web Framework, Validation & ASGI Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+python-multipart>=0.0.9
+
+# PostgreSQL Drivers (async API + sync seed scripts)
+asyncpg>=0.30.0
+psycopg2-binary>=2.9.9
+
+# Password Hashing (for database seeders & verifying bcrypt hashes)
+bcrypt>=4.0.0
+
+# Computer Vision & Face Recognition (OpenCV YuNet + SFace ONNX runtime)
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Testing (required by FastAPI TestClient in python_ai_service/test_fastapi_service.py)
+httpx>=0.27.0

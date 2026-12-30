@@ -1,0 +1,15 @@
+# FastAPI Web Framework & ASGI Server
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# Async PostgreSQL Driver
+asyncpg>=0.30.0
+
+# Computer Vision & Face Recognition
+opencv-python>=4.8.0
+numpy>=1.24.0
+Pillow>=10.0.0
+
+# Testing (used by FastAPI TestClient)
+httpx>=0.27.0

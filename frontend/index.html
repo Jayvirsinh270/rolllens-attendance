@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RollLens · Smart Campus &amp; Attendance Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+
+<!-- ==================== CAMPUS LANDING PAGE ==================== -->
+<div id="loginView">
+    <nav class="landing-nav">
+        <div class="container d-flex align-items-center justify-content-between gap-2">
+            <a class="landing-brand" href="#">
+                <span class="tm-crest" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.75L4.5 5.8V11.6C4.5 16.25 7.7 20.1 12 21.25C16.3 20.1 19.5 16.25 19.5 11.6V5.8L12 2.75Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="12" cy="9.2" r="2.1" fill="currentColor"/>
+                        <path d="M7.6 15.6C9.1 13.7 10.6 13.3 12 14.35C13.4 13.3 14.9 13.7 16.4 15.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>
+                    RollLens
+                    <span class="landing-brand-sub" data-i18n="brand.sub">Smart Campus Portal</span>
+                </span>
+            </a>
+            <div class="d-flex align-items-center gap-2 gap-lg-4">
+                <a class="landing-nav-link d-none d-lg-inline" href="#how-it-works" data-i18n="nav.how">How It Works</a>
+                <a class="landing-nav-link d-none d-lg-inline" href="#features" data-i18n="nav.features">Features</a>
+                <a class="landing-nav-link d-none d-md-inline" href="#portals" data-i18n="nav.portals">Portals</a>
+                <a class="landing-nav-link d-none d-xl-inline" href="#security" data-i18n="nav.security">Security</a>
+                <a class="landing-nav-link d-none d-xl-inline" href="#faq" data-i18n="nav.faq">FAQ</a>
+                <select id="landingLangSelect" class="landing-lang-select" aria-label="Language" onchange="setLanguage(this.value)">
+                    <option value="en">EN</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="gu">ગુજરાતી</option>
+                </select>
+                <button type="button" class="theme-toggle-btn landing-theme-btn" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+                    <i class="fas fa-moon theme-toggle-icon"></i>
+                </button>
+                <button type="button" id="landingAuthBtn" class="btn-gold-pill" onclick="handleLandingAuthClick()"><i class="fas fa-sign-in-alt me-1"></i> <span data-i18n="nav.signin">Sign In</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="landing-hero">
+        <div class="container position-relative" style="z-index:1;">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6">
+                    <div class="hero-kicker mb-3">
+                        <span class="ribbon-dot"></span>
+                        <span data-i18n="hero.kicker">Academic Session 2026–27 · On-Prem AI Attendance</span>
+                    </div>
+                    <h1 class="hero-title mb-3" data-i18n-html="hero.title">
+                        One Classroom Photo.<br><span class="hero-title-accent">Entire Class Marked.</span>
+                    </h1>
+                    <p class="hero-lead mb-4" data-i18n="hero.lead">
+                        Capture a single photo to recognize 20–50+ students in milliseconds with YuNet + SFace — synced live with Teachers, Admins, Students &amp; Parents.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn-gold-pill px-4 py-2 fs-6" onclick="openLoginModal()"><i class="fas fa-arrow-right-to-bracket me-2"></i><span data-i18n="hero.ctaPrimary">Sign In to Portal</span></button>
+                        <a href="#portals" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold" data-i18n="hero.ctaSecondary">Try 4 Role Demos</a>
+                    </div>
+                    <div class="hero-metric-strip">
+                        <div><div class="hero-metric-val">50+</div><div class="hero-metric-lbl" data-i18n="hero.m1">Faces Per Photo</div></div>
+                        <div><div class="hero-metric-val">&lt;3ms</div><div class="hero-metric-lbl" data-i18n="hero.m2">Vector Match Speed</div></div>
+                        <div><div class="hero-metric-val">4</div><div class="hero-metric-lbl" data-i18n="hero.m3">Role Portals</div></div>
+                        <div><div class="hero-metric-val">100%</div><div class="hero-metric-lbl" data-i18n="hero.m4">On-Prem Data</div></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-preview-card">
+                        <div class="hero-preview-header">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="hero-live-pill"><i class="fas fa-circle"></i><span data-i18n="hero.previewLive">Sample Scan</span></span>
+                                <span class="small fw-semibold text-muted">CS-501 · Seminar Room</span>
+                            </div>
+                            <button type="button" id="heroRunScanBtn" class="hero-scan-btn" onclick="runHeroSampleScan(this)">
+                                <i class="fas fa-play"></i><span>Run Sample Scan</span>
+                            </button>
+                        </div>
+                        <div id="heroPhotoStage" class="hero-photo-stage">
+                            <img src="/assets/christ-university-focus-group-6.jpg" width="1280" height="853" alt="University students seated around a seminar table with laptops and notebooks during an academic discussion" class="hero-classroom-img">
+                            <div class="hero-scan-beam"></div>
+                            <!-- Bounding boxes calibrated directly to the 3 visible faces (3:2 uncropped ratio) -->
+                            <div class="hero-bbox is-below" style="left:41.5%;top:8.5%;width:10.5%;height:20.5%;">
+                                <span class="hero-bbox-tag">Ananya · 98.4%</span>
+                            </div>
+                            <div class="hero-bbox is-below" style="left:77%;top:14%;width:10.5%;height:20.5%;">
+                                <span class="hero-bbox-tag">Rohan · 97.1%</span>
+                            </div>
+                            <div class="hero-bbox is-warn is-below" style="left:16.5%;top:9.5%;width:10.5%;height:20%;">
+                                <span class="hero-bbox-tag">Side profile · ?</span>
+                            </div>
+                        </div>
+                        <div class="row g-2 text-center">
+                            <div class="col-4"><div class="hero-stat-chip"><div id="heroMatchedVal" class="fw-bold brand-heading">2 / 3</div><div class="text-muted hero-stat-cap" data-i18n="hero.p1">Faces Matched</div></div></div>
+                            <div class="col-4"><div class="hero-stat-chip hero-stat-ok"><div id="heroRateVal" class="fw-bold" style="color:#166534;">66.7%</div><div class="text-muted hero-stat-cap" data-i18n="hero.p2">Sample Rate</div></div></div>
+                            <div class="col-4"><div class="hero-stat-chip hero-stat-warn"><div id="heroPendingVal" class="fw-bold text-warning-emphasis">1 Left</div><div class="text-muted hero-stat-cap" data-i18n="hero.p3">Manual Check</div></div></div>
+                        </div>
+                        <div id="heroUnmatchedNote" class="hero-unmatched-note d-none">
+                            <span><i class="fas fa-circle-info me-1"></i>1 face turned sideways — review in Manual Roll Call.</span>
+                            <a href="#portals" class="fw-bold text-decoration-none" style="color:inherit;white-space:nowrap;">Try Demo →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust / Highlight Strip -->
+    <div class="highlight-strip">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-6 col-lg-3"><div class="highlight-item"><div class="highlight-item-icon"><i class="fas fa-bolt"></i></div><div><div class="fw-bold small" data-i18n="trust.t1">Real-Time Sync</div><div class="text-muted trust-sub" data-i18n="trust.s1">Live WebSocket updates</div></div></div></div>
+                <div class="col-6 col-lg-3"><div class="highlight-item"><div class="highlight-item-icon trust-ic-green"><i class="fas fa-shield-halved"></i></div><div><div class="fw-bold small" data-i18n="trust.t2">Proxy-Proof</div><div class="text-muted trust-sub" data-i18n="trust.s2">128-d biometric vectors</div></div></div></div>
+                <div class="col-6 col-lg-3"><div class="highlight-item"><div class="highlight-item-icon trust-ic-amber"><i class="fas fa-bell"></i></div><div><div class="fw-bold small" data-i18n="trust.t3">75% Early Alerts</div><div class="text-muted trust-sub" data-i18n="trust.s3">Detention recovery math</div></div></div></div>
+                <div class="col-6 col-lg-3"><div class="highlight-item"><div class="highlight-item-icon trust-ic-blue"><i class="fas fa-file-csv"></i></div><div><div class="fw-bold small" data-i18n="trust.t4">Audit Reports</div><div class="text-muted trust-sub" data-i18n="trust.s4">Filtered CSV &amp; print</div></div></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unboxed 3-Step Flow -->
+    <section id="how-it-works" class="landing-section landing-band-tinted">
+        <div class="container tm-reveal">
+            <div class="landing-section-head mb-5">
+                <h2 class="section-heading display-6 mb-2" data-i18n="how.title">How RollLens Works</h2>
+                <p class="text-muted mb-0" style="max-width:560px;" data-i18n="how.sub">Students simply sit in class — no phone queues, no QR scanning lines, no roll-call delays.</p>
+            </div>
+            <div class="row g-4 g-lg-5 flow-steps-row">
+                <div class="col-md-4">
+                    <div class="flow-step">
+                        <h5 class="fw-bold mb-2" data-i18n="how.s1t">First, Capture or Upload</h5>
+                        <p class="text-muted mb-0" data-i18n="how.s1d">Take one classroom photo with your phone, laptop webcam, or RTSP CCTV stream directly inside the faculty workspace.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="flow-step">
+                        <h5 class="fw-bold mb-2" data-i18n="how.s2t">Then, AI Matches Every Face</h5>
+                        <p class="text-muted mb-0" data-i18n="how.s2d">YuNet + SFace compares 128-d face vectors strictly against the selected class roster in milliseconds — zero cloud calls.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="flow-step">
+                        <h5 class="fw-bold mb-2" data-i18n="how.s3t">Finally, Sync All 4 Portals</h5>
+                        <p class="text-muted mb-0" data-i18n="how.s3d">Attendance saves to PostgreSQL and updates Teacher, Admin, Student, and Parent dashboards instantly with optional voice feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asymmetric Feature Showcases -->
+    <section id="features" class="landing-section landing-band-white">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5 mb-5 pb-lg-4 tm-reveal">
+                <div class="col-lg-5">
+                    <h2 class="section-heading display-6 mb-3" data-i18n="feat.a.title">Built for the Real 60-Second Lecture Start</h2>
+                    <p class="text-muted mb-4" data-i18n="feat.a.desc">Run an AI photo scan from your phone or webcam, preview auto-saved matches, and handle any unmatched seat in Manual Roll Call with single-save Bulk &amp; Undo controls.</p>
+                    <ul class="list-unstyled feature-check-list mb-0">
+                        <li><i class="fas fa-circle-check text-success"></i><span data-i18n="feat.a.b1">Phone capture, webcam, drag-and-drop &amp; RTSP CCTV</span></li>
+                        <li><i class="fas fa-circle-check text-success"></i><span data-i18n="feat.a.b2">Pre-filled Manual Roll Call with instant Undo</span></li>
+                        <li><i class="fas fa-circle-check text-success"></i><span data-i18n="feat.a.b3">One-click review for unmatched faces</span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ui-showcase-frame">
+                        <div class="ui-showcase-bar">
+                            <span class="small fw-bold"><i class="fas fa-clipboard-check text-success me-2"></i>BCA-5A · Data Structures · Today</span>
+                            <span class="badge badge-contrast-success">Marked: 38 / 40</span>
+                        </div>
+                        <div class="ui-showcase-rows">
+                            <div class="ui-row"><span class="fw-semibold">Aarav Rathod</span><span class="code-pill">CS501A001</span><span class="badge badge-contrast-success">Present · 98%</span></div>
+                            <div class="ui-row"><span class="fw-semibold">Priya Kulkarni</span><span class="code-pill">CS501A002</span><span class="badge badge-contrast-success">Present · 97%</span></div>
+                            <div class="ui-row"><span class="fw-semibold">Dev Mehta</span><span class="code-pill">CS501A003</span><span class="badge badge-contrast-warning">Late · Manual</span></div>
+                            <div class="ui-row"><span class="fw-semibold">Sneha Nair</span><span class="code-pill">CS501A004</span><span class="badge badge-contrast-danger">Absent · Notify</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row align-items-center g-4 g-lg-5 flex-lg-row-reverse mb-5 pb-lg-4 tm-reveal">
+                <div class="col-lg-5">
+                    <h2 class="section-heading display-6 mb-3" data-i18n="feat.b.title">Proactive 75% Tracking for Students &amp; Parents</h2>
+                    <p class="text-muted mb-4" data-i18n="feat.b.desc">No more end-of-semester surprises. Students simulate upcoming classes with a live slider, while parents inspect clickable monthly calendars and submit leaves online.</p>
+                    <ul class="list-unstyled feature-check-list mb-0">
+                        <li><i class="fas fa-circle-check text-success"></i><span data-i18n="feat.b.b1">Exact "classes needed to reach 75%" recovery math</span></li>
+                        <li><i class="fas fa-circle-check text-success"></i><span data-i18n="feat.b.b2">Clickable monthly calendar with subject-level details</span></li>
+                        <li><i class="fas fa-circle-check text-success"></i><span data-i18n="feat.b.b3">Multi-child switching &amp; tracked leave history</span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <div class="landing-predictor-box">
+                        <div class="ui-showcase-bar">
+                            <span class="small fw-bold"><i class="fas fa-calculator text-primary me-2"></i>Try Live 75% Attendance Predictor</span>
+                            <span id="landPredCounts" class="badge badge-contrast-primary">24 / 32 lectures</span>
+                        </div>
+                        <div class="landing-predictor-body">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <div>
+                                    <div id="landPredAction" class="fw-semibold" style="font-size:15px;">Attend next +4 consecutive classes</div>
+                                    <div class="text-muted tm-meta">Base demo: 20 present out of 28 lectures (71.4%)</div>
+                                </div>
+                                <div id="landPredBadge" class="landing-pred-status is-safe"><i class="fas fa-circle-check"></i><span>Safe (75.0%)</span></div>
+                            </div>
+                            <label for="landPredSlider" class="visually-hidden">Simulate upcoming classes attended or missed</label>
+                            <input type="range" id="landPredSlider" class="form-range landing-predictor-range mb-2" min="-5" max="12" value="4" oninput="updateLandingPredictor(this.value)">
+                            <div class="d-flex justify-content-between text-muted tm-meta mb-3">
+                                <span>Miss 5</span>
+                                <span>Now (0)</span>
+                                <span>Attend +12</span>
+                            </div>
+                            <div class="progress-slim mb-2" style="height:10px;"><div id="landPredBar" class="h-100 bg-success" style="width:75%;"></div></div>
+                            <div class="d-flex justify-content-between align-items-center tm-meta">
+                                <span class="text-muted">Mandatory threshold: <strong>75%</strong></span>
+                                <span class="fw-bold">Projected: <span id="landPredPct">75.0%</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiet 3-column summary row (no heavy card boxes) -->
+            <div class="row g-4 pt-3 border-top">
+                <div class="col-md-4">
+                    <div class="quiet-cap-item">
+                        <i class="fas fa-calendar-days text-primary"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1" data-i18n="cap.t1">Conflict-Checked Timetable</h6>
+                            <p class="text-muted small mb-0" data-i18n="cap.d1">Visual Mon–Sat schedule grid with room overlap checks and 12-hour times.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="quiet-cap-item">
+                        <i class="fas fa-envelope-open-text text-success"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1" data-i18n="cap.t2">Tracked Leaves &amp; Notices</h6>
+                            <p class="text-muted small mb-0" data-i18n="cap.d2">Parents &amp; students submit leaves online; faculty approve with remarks.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="quiet-cap-item">
+                        <i class="fas fa-language text-warning-emphasis"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1" data-i18n="cap.t3">EN · हिन्दी · ગુજરાતી &amp; CSV</h6>
+                            <p class="text-muted small mb-0" data-i18n="cap.d3">Multilingual interface plus audit-ready filtered CSV and print exports.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merged Interactive 4-Role Portal Spotlight (with Visible Demo Credentials) -->
+    <section id="portals" class="landing-section landing-band-tinted">
+        <div class="container">
+            <div class="landing-section-head text-center mx-auto mb-4" style="max-width:640px;">
+                <h2 class="section-heading display-6 mb-2" data-i18n="portals.title">Explore All 4 Portals</h2>
+                <p class="text-muted mb-0" data-i18n="portals.sub">Preview each workspace below or click any demo credential to sign in immediately.</p>
+            </div>
+            <div class="spotlight-shell mb-4">
+                <div class="spotlight-nav justify-content-center" role="tablist" aria-label="Portal roles">
+                    <button type="button" class="spotlight-tab active" data-spot="teacher" onclick="showSpotlight('teacher', this)"><i class="fas fa-chalkboard-user me-1"></i> <span data-i18n="role.teacher">Teacher</span></button>
+                    <button type="button" class="spotlight-tab" data-spot="admin" onclick="showSpotlight('admin', this)"><i class="fas fa-shield-halved me-1"></i> <span data-i18n="role.admin">Admin</span></button>
+                    <button type="button" class="spotlight-tab" data-spot="student" onclick="showSpotlight('student', this)"><i class="fas fa-user-graduate me-1"></i> <span data-i18n="role.student">Student</span></button>
+                    <button type="button" class="spotlight-tab" data-spot="parent" onclick="showSpotlight('parent', this)"><i class="fas fa-people-roof me-1"></i> <span data-i18n="role.parent">Parent</span></button>
+                </div>
+                <div id="spotlightContent" class="row align-items-center g-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Compact Quick Demo Credentials Bar (2-line readable on phones, kept visible per user request) -->
+            <div class="demo-creds-strip tm-reveal">
+                <button type="button" class="demo-cred-item" onclick="openLoginModal('rajesh.sharma@techmanjari.edu','teacher123')">
+                    <div class="demo-cred-main">
+                        <div class="demo-cred-top"><span class="badge badge-contrast-primary">Teacher</span><span class="demo-cred-email">rajesh.sharma@techmanjari.edu</span></div>
+                        <div class="demo-cred-pass">Password: <strong>teacher123</strong></div>
+                    </div>
+                    <i class="fas fa-arrow-right opacity-50 flex-shrink-0"></i>
+                </button>
+                <button type="button" class="demo-cred-item" onclick="openLoginModal('admin@techmanjari.edu','admin123')">
+                    <div class="demo-cred-main">
+                        <div class="demo-cred-top"><span class="badge badge-contrast-danger">Admin</span><span class="demo-cred-email">admin@techmanjari.edu</span></div>
+                        <div class="demo-cred-pass">Password: <strong>admin123</strong></div>
+                    </div>
+                    <i class="fas fa-arrow-right opacity-50 flex-shrink-0"></i>
+                </button>
+                <button type="button" class="demo-cred-item" onclick="openLoginModal('CS501A001','student123')">
+                    <div class="demo-cred-main">
+                        <div class="demo-cred-top"><span class="badge badge-contrast-success">Student</span><span class="demo-cred-email">CS501A001</span></div>
+                        <div class="demo-cred-pass">Password: <strong>student123</strong></div>
+                    </div>
+                    <i class="fas fa-arrow-right opacity-50 flex-shrink-0"></i>
+                </button>
+                <button type="button" class="demo-cred-item" onclick="openLoginModal('parent@techmanjari.edu','parent123')">
+                    <div class="demo-cred-main">
+                        <div class="demo-cred-top"><span class="badge badge-contrast-warning">Parent</span><span class="demo-cred-email">parent@techmanjari.edu</span></div>
+                        <div class="demo-cred-pass">Password: <strong>parent123</strong></div>
+                    </div>
+                    <i class="fas fa-arrow-right opacity-50 flex-shrink-0"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy & Biometric Security Band -->
+    <section id="security" class="landing-section security-band">
+        <div class="container">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-5">
+                    <h2 class="font-serif display-6 fw-bold text-white mb-3" data-i18n="sec.title">Privacy-First Campus Architecture</h2>
+                    <p class="security-lead mb-0" data-i18n="sec.sub">Student biometric data stays strictly inside your institution’s own server. No third-party face APIs, no external cloud processing.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-3 g-md-4">
+                        <div class="col-sm-6">
+                            <div class="security-item">
+                                <i class="fas fa-building-columns"></i>
+                                <h6 class="fw-bold text-white mb-1" data-i18n="sec.t1">On-Prem PostgreSQL</h6>
+                                <p class="small mb-0" data-i18n="sec.d1">All student records, logs, and attendance histories remain on your campus database.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="security-item">
+                                <i class="fas fa-id-badge"></i>
+                                <h6 class="fw-bold text-white mb-1" data-i18n="sec.t2">128-d Numerical Vectors</h6>
+                                <p class="small mb-0" data-i18n="sec.d2">Recognition runs locally using SFace cosine similarity over mathematical embeddings.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="security-item">
+                                <i class="fas fa-shield-halved"></i>
+                                <h6 class="fw-bold text-white mb-1" data-i18n="sec.t3">Role-Scoped Access</h6>
+                                <p class="small mb-0" data-i18n="sec.d3">Students see only their record; parents see only verified linked children.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="security-item">
+                                <i class="fas fa-clipboard-check"></i>
+                                <h6 class="fw-bold text-white mb-1" data-i18n="sec.t4">Manual Fallback Always</h6>
+                                <p class="small mb-0" data-i18n="sec.d4">Faculty can verify, edit, or mark any student manually with instant audit logs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="landing-section landing-band-white">
+        <div class="container" style="max-width:820px;">
+            <div class="text-center mb-5">
+                <h2 class="section-heading display-6 mb-2" data-i18n="faq.title">Frequently Asked Questions</h2>
+            </div>
+            <div class="accordion tm-faq" id="faqAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" data-i18n="faq.q1">How many students can be recognized in a single classroom photo?</button></h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq.a1">The YuNet + SFace pipeline comfortably detects and matches 20–50+ students in a single clear classroom photo in milliseconds. Good front lighting ensures the highest match rate.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" data-i18n="faq.q2">What if a student is missed or camera lighting is low?</button></h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq.a2">Teachers can switch directly to Manual Roll Call or click any student's Quick-View modal to mark them Present, Absent, Late, or Excused for any date.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" data-i18n="faq.q3">Does face recognition send student photos to any external cloud?</button></h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq.a3">No. Everything runs locally on your campus server using Rust Axum, Python FastAPI (OpenCV YuNet + SFace), and PostgreSQL. No third-party cloud APIs are called.</div></div>
+                </div>
+                <div class="accordion-item">
+                    <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" data-i18n="faq.q4">Can reports be printed or exported for university audits?</button></h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body" data-i18n="faq.a4">Yes. Inside Reports &amp; Leaves, faculty can filter by class, date range, and status, print a clean audit-ready sheet, or export the filtered rows to CSV in one click.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <span class="tm-crest sm" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2.75L4.5 5.8V11.6C4.5 16.25 7.7 20.1 12 21.25C16.3 20.1 19.5 16.25 19.5 11.6V5.8L12 2.75Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <circle cx="12" cy="9.2" r="2.1" fill="currentColor"/>
+                                <path d="M7.6 15.6C9.1 13.7 10.6 13.3 12 14.35C13.4 13.3 14.9 13.7 16.4 15.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="fw-bold fs-5 text-white font-serif">RollLens</span>
+                    </div>
+                    <p class="small mb-0" style="max-width:360px;" data-i18n="footer.desc">Smart Campus &amp; Multi-Face Attendance Portal powered by Rust Axum, Python FastAPI (YuNet + SFace), and PostgreSQL.</p>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="text-white fw-semibold mb-2" style="font-size:14px;" data-i18n="footer.nav">Navigation</div>
+                    <ul class="list-unstyled small d-flex flex-column gap-2 mb-0">
+                        <li><a href="#how-it-works" data-i18n="nav.how">How It Works</a></li>
+                        <li><a href="#features" data-i18n="nav.features">Features</a></li>
+                        <li><a href="#portals" data-i18n="nav.portals">Portals</a></li>
+                        <li><a href="#security" data-i18n="nav.security">Security</a></li>
+                        <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="text-white fw-semibold mb-2" style="font-size:14px;" data-i18n="footer.quick">Quick Demo Sign In</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill" onclick="openLoginModal('rajesh.sharma@techmanjari.edu','teacher123')" data-i18n="role.teacher">Teacher</button>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill" onclick="openLoginModal('admin@techmanjari.edu','admin123')" data-i18n="role.admin">Admin</button>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill" onclick="openLoginModal('CS501A001','student123')" data-i18n="role.student">Student</button>
+                        <button type="button" class="btn btn-sm btn-outline-light rounded-pill" onclick="openLoginModal('parent@techmanjari.edu','parent123')" data-i18n="role.parent">Parent</button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2 small opacity-75">
+                <span>© 2026–27 RollLens Smart Attendance System</span>
+                <span>Sample photo: <a href="https://commons.wikimedia.org/w/index.php?curid=67092238" target="_blank" rel="noopener noreferrer">Christ University focus group 6</a> (NSaad, CC BY-SA 4.0) · Rust Axum · FastAPI · PostgreSQL</span>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- ==================== SIGN IN MODAL ==================== -->
+<div class="modal fade" id="loginModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow-lg" style="border-radius:22px;">
+        <div class="modal-header border-0 pb-0 pt-4 px-4">
+            <h5 id="loginModalTitle" class="modal-title fw-bold font-serif"><i class="fas fa-graduation-cap text-primary me-2"></i><span data-i18n="login.title">Sign In to RollLens</span></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body px-4 pb-4 pt-3">
+            <div id="loginError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label for="loginEmail" class="form-label fw-semibold small" data-i18n="login.email">Email or Enrollment No.</label>
+                    <input type="text" id="loginEmail" class="form-control form-control-lg" placeholder="email or CS501A001" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="loginPassword" class="form-label fw-semibold small" data-i18n="login.password">Password</label>
+                    <div class="input-group input-group-lg">
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" autocomplete="current-password" required>
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Show password" title="Show / Hide password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" id="loginBtn" class="btn btn-brand-primary btn-lg w-100 fw-bold rounded-pill"><i class="fas fa-arrow-right-to-bracket me-2"></i><span data-i18n="login.submit">Sign In</span></button>
+            </form>
+            <div class="mt-4 pt-3 border-top">
+                <div class="small fw-semibold text-muted mb-2" data-i18n="login.demo">1-Click Demo Fill:</div>
+                <div class="demo-pill-grid">
+                    <button type="button" class="demo-pill" onclick="fillDemo('rajesh.sharma@techmanjari.edu','teacher123')"><i class="fas fa-chalkboard-user text-primary me-1"></i> <span data-i18n="role.teacher">Teacher</span></button>
+                    <button type="button" class="demo-pill" onclick="fillDemo('admin@techmanjari.edu','admin123')"><i class="fas fa-shield-halved text-danger me-1"></i> <span data-i18n="role.admin">Admin</span></button>
+                    <button type="button" class="demo-pill" onclick="fillDemo('CS501A001','student123')"><i class="fas fa-user-graduate text-success me-1"></i> <span data-i18n="role.student">Student</span></button>
+                    <button type="button" class="demo-pill" onclick="fillDemo('parent@techmanjari.edu','parent123')"><i class="fas fa-people-roof text-warning me-1"></i> <span data-i18n="role.parent">Parent</span></button>
+                </div>
+            </div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== MAIN APP SHELL ==================== -->
+<div id="appShell" class="app-shell d-none">
+    <div id="sidebarBackdrop" class="sidebar-backdrop d-none d-lg-none" onclick="document.getElementById('sidebar').classList.remove('open'); this.classList.add('d-none');"></div>
+    <aside id="sidebar" class="sidebar">
+        <button type="button" class="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="Collapse / Expand Sidebar" aria-label="Toggle sidebar">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="sidebar-brand">
+            <h5 class="d-flex align-items-center justify-content-center gap-2"><span class="tm-crest sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.75L4.5 5.8V11.6C4.5 16.25 7.7 20.1 12 21.25C16.3 20.1 19.5 16.25 19.5 11.6V5.8L12 2.75Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.2" r="2.1" fill="currentColor"/><path d="M7.6 15.6C9.1 13.7 10.6 13.3 12 14.35C13.4 13.3 14.9 13.7 16.4 15.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> <span>RollLens</span></h5>
+            <div id="sidebarBrandSub" class="college-sub">Smart Campus Portal</div>
+            <span id="sidebarRoleBadge" class="role-badge-gold">TEACHER</span>
+        </div>
+
+        <!-- Admin Navigation (Campus Console + Backup Scanner) -->
+        <nav id="nav-admin" class="sidebar-nav d-none" aria-label="Admin navigation">
+            <div class="nav-section-label">Campus Console</div>
+            <button type="button" class="nav-link-item active" data-view="admin-dashboard" title="Campus Overview" aria-label="Campus Overview">
+                <span class="nav-left"><i class="fas fa-gauge-high"></i><span>Campus Overview</span></span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="comms-hub" data-subtab-target="comm-admin" title="Faculty & Parents" aria-label="Faculty & Parents">
+                <span class="nav-left"><i class="fas fa-users-cog"></i><span>Faculty &amp; Parents</span></span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="academics-hub" data-subtab-target="acad-classes" title="Depts & Classes" aria-label="Depts & Classes">
+                <span class="nav-left"><i class="fas fa-building-columns"></i><span>Depts &amp; Classes</span></span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="academics-hub" data-subtab-target="acad-students" title="Students & Faces" aria-label="Students & Faces">
+                <span class="nav-left"><i class="fas fa-user-graduate"></i><span>Students &amp; Faces</span></span>
+                <span id="adminStudentsCountBadge" class="badge bg-light text-dark rounded-pill d-none">0</span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="reports-hub" data-subtab-target="rep-detention" title="Detention (<75%)" aria-label="Detention below 75%">
+                <span class="nav-left"><i class="fas fa-triangle-exclamation"></i><span>Detention (&lt;75%)</span></span>
+                <span id="adminDetentionBadge" class="badge bg-danger rounded-pill d-none">0</span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="reports-hub" data-subtab-target="rep-records" title="Reports & Leaves" aria-label="Reports & Leaves">
+                <span class="nav-left"><i class="fas fa-chart-bar"></i><span>Reports &amp; Leaves</span></span>
+                <span id="adminPendingLeavesBadge" class="badge bg-warning text-dark rounded-pill d-none">0</span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="comms-hub" data-subtab-target="comm-remarks" title="Campus Notices" aria-label="Campus Notices">
+                <span class="nav-left"><i class="fas fa-bullhorn"></i><span>Campus Notices</span></span>
+            </button>
+            <div class="nav-section-label mt-2">Backup Tools</div>
+            <button type="button" class="nav-link-item backup-tool" data-view="attendance-hub" title="Take Attendance (Backup)" aria-label="Take Attendance (Backup)">
+                <span class="nav-left"><i class="fas fa-camera"></i><span>Take Attendance</span></span>
+                <span class="badge bg-secondary-subtle text-dark" style="font-size:10px;">BACKUP</span>
+            </button>
+        </nav>
+
+        <!-- Teacher Navigation (Classroom Workspace) -->
+        <nav id="nav-teacher" class="sidebar-nav d-none" aria-label="Teacher navigation">
+            <div class="nav-section-label">Teaching Workspace</div>
+            <button type="button" class="nav-link-item active" data-view="dashboard" title="Dashboard" aria-label="Dashboard">
+                <span class="nav-left"><i class="fas fa-house"></i><span>Dashboard</span></span>
+            </button>
+            <button type="button" class="nav-link-item scan-highlight" data-view="attendance-hub" title="Take Attendance" aria-label="Take Attendance">
+                <span class="nav-left"><i class="fas fa-camera"></i><span>Take Attendance</span></span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="academics-hub" data-subtab-target="acad-students" title="Students & Classes" aria-label="Students & Classes">
+                <span class="nav-left"><i class="fas fa-user-graduate"></i><span>Students &amp; Classes</span></span>
+                <span id="studentsCountBadge" class="badge bg-light text-dark rounded-pill d-none">0</span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="reports-hub" data-subtab-target="rep-records" title="Reports & Leaves" aria-label="Reports & Leaves">
+                <span class="nav-left"><i class="fas fa-chart-bar"></i><span>Reports &amp; Leaves</span></span>
+                <span id="pendingLeavesBadge" class="badge bg-warning text-dark rounded-pill d-none">0</span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="comms-hub" data-subtab-target="comm-remarks" title="Notices & Remarks" aria-label="Notices & Remarks">
+                <span class="nav-left"><i class="fas fa-bullhorn"></i><span>Notices &amp; Remarks</span></span>
+            </button>
+        </nav>
+
+        <!-- Student Navigation -->
+        <nav id="nav-student" class="sidebar-nav d-none" aria-label="Student navigation">
+            <div class="nav-section-label">Student Portal</div>
+            <button type="button" class="nav-link-item active" data-view="student-home" title="My Attendance" aria-label="My Attendance">
+                <span class="nav-left"><i class="fas fa-house"></i><span>My Attendance</span></span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="student-timetable" title="Class Timetable" aria-label="Class Timetable">
+                <span class="nav-left"><i class="fas fa-calendar-days"></i><span>Class Timetable</span></span>
+            </button>
+            <button type="button" class="nav-link-item" data-view="student-leaves" title="Leave Applications" aria-label="Leave Applications">
+                <span class="nav-left"><i class="fas fa-calendar-plus"></i><span>Leave Applications</span></span>
+            </button>
+        </nav>
+
+        <!-- Parent Navigation -->
+        <nav id="nav-parent" class="sidebar-nav d-none" aria-label="Parent navigation">
+            <div class="nav-section-label">Parent Portal</div>
+            <button type="button" class="nav-link-item active" data-view="parent-home" title="Child Attendance" aria-label="Child Attendance">
+                <span class="nav-left"><i class="fas fa-children"></i><span>Child Attendance</span></span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="overflow-hidden">
+                    <div id="sidebarUserName" class="fw-semibold small text-white text-truncate">User</div>
+                    <div id="sidebarUserEmail" class="text-white-50 text-truncate" style="font-size:11px;">user@techmanjari.edu</div>
+                </div>
+                <button id="logoutBtn" class="btn btn-sm btn-outline-warning" title="Sign Out"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="mobileMenuBtn" class="btn btn-sm btn-outline-secondary d-lg-none flex-shrink-0" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+                <h5 id="pageTitle" class="topbar-title mb-0 fw-bold font-serif">Dashboard</h5>
+                <span id="roleContextPill" class="role-context-pill d-none d-xxl-inline-flex">Faculty</span>
+            </div>
+            <div class="topbar-right">
+                <button type="button" class="quick-jump-btn d-none d-md-inline-flex" onclick="openCommandPalette()" title="Quick Jump (Ctrl+K)">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <span class="d-none d-xl-inline">Search</span>
+                    <kbd class="d-none d-xl-inline">Ctrl K</kbd>
+                </button>
+                <span class="topbar-datetime d-none d-xxl-inline-flex align-items-center gap-2 text-muted small">
+                    <i class="fas fa-calendar-alt text-primary"></i><span id="topbarDate">-</span>
+                    <span class="opacity-50">·</span>
+                    <span id="topbarTime">-</span>
+                </span>
+                <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+                    <i class="fas fa-moon theme-toggle-icon"></i>
+                </button>
+                <select id="langSelect" class="form-select form-select-sm rounded-pill topbar-lang" onchange="setLanguage(this.value)" title="Language">
+                    <option value="en">EN</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="gu">ગુજરાતી</option>
+                </select>
+                <span id="wsBadge" class="ws-badge bg-secondary-subtle text-secondary">
+                    <span class="ws-dot bg-secondary"></span>
+                    <span id="wsText" class="d-none d-sm-inline">Live</span>
+                </span>
+                <button class="btn btn-sm btn-outline-secondary rounded-pill topbar-profile-btn" onclick="openProfileModal()" title="Profile &amp; Password">
+                    <i class="fas fa-user-gear"></i><span class="d-none d-sm-inline">Profile</span>
+                </button>
+            </div>
+        </header>
+
+        <main id="mainContent" class="content-body" tabindex="-1">
+            <!-- ========== 0. ADMIN CAMPUS OVERVIEW ========== -->
+            <section id="view-admin-dashboard" class="app-view d-none">
+                <div class="admin-hero-banner mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div>
+                        <div class="admin-eyebrow"><i class="fas fa-shield-halved"></i>Campus Administration Console</div>
+                        <h4 class="fw-bold mb-1 font-serif"><span id="adminGreeting">Welcome</span>, <span id="adminWelcomeName">Administrator</span></h4>
+                        <div class="small opacity-75">Institution-wide attendance oversight, faculty &amp; parent management, and detention monitoring.</div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-outline-light rounded-pill px-3 btn-sm fw-semibold" onclick="openHubSubtab('comms-hub','comm-admin'); setTimeout(() => openUserModal(), 120);">
+                            <i class="fas fa-user-plus me-1"></i>Add Faculty
+                        </button>
+                        <button type="button" class="btn btn-danger rounded-pill px-3 btn-sm fw-semibold" onclick="openHubSubtab('reports-hub','rep-detention')">
+                            <i class="fas fa-triangle-exclamation me-1"></i>Detention List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6 Campus-Wide KPIs (Immediate data above the fold) -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-4 col-xl-2"><div class="admin-kpi-card top-indigo"><div class="stat-label">Students</div><div id="admStatStudents" class="stat-value text-primary">0</div><div class="small text-muted">Enrolled total</div></div></div>
+                    <div class="col-6 col-md-4 col-xl-2"><div class="admin-kpi-card top-purple"><div class="stat-label">Faculty &amp; Staff</div><div id="admStatFaculty" class="stat-value" style="color:#4338ca;">0</div><div class="small text-muted">Active accounts</div></div></div>
+                    <div class="col-6 col-md-4 col-xl-2"><div class="admin-kpi-card top-sky"><div class="stat-label">Departments</div><div id="admStatDepts" class="stat-value" style="color:#0284c7;">0</div><div class="small text-muted">Academic units</div></div></div>
+                    <div class="col-6 col-md-4 col-xl-2"><div class="admin-kpi-card top-emerald"><div class="stat-label">Face Coverage</div><div id="admStatFacePct" class="stat-value text-success">0%</div><div id="admStatFaceSub" class="small text-muted">0 enrolled</div></div></div>
+                    <div class="col-6 col-md-4 col-xl-2"><div class="admin-kpi-card top-rose"><div class="stat-label">Detention Risk</div><div id="admStatDetention" class="stat-value text-danger">0</div><div class="small text-muted">Below 75%</div></div></div>
+                    <div class="col-6 col-md-4 col-xl-2"><div class="admin-kpi-card top-amber"><div class="stat-label">Pending Leaves</div><div id="admStatLeaves" class="stat-value text-warning-emphasis">0</div><div class="small text-muted">Awaiting review</div></div></div>
+                </div>
+
+                <!-- Analytics & Face Biometric Coverage -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card-clean p-4 h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0"><i class="fas fa-chart-column text-primary me-2"></i>Class-Wise Attendance Comparison (%)</h6>
+                                <button class="btn btn-sm btn-outline-primary rounded-pill" onclick="openHubSubtab('reports-hub','rep-records')">Full Report →</button>
+                            </div>
+                            <div style="height:240px;"><canvas id="adminClassRateChart"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card-clean p-4 h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <h6 class="fw-bold mb-3"><i class="fas fa-id-badge text-success me-2"></i>Biometric Face Enrollment</h6>
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <div id="admFaceRing" class="att-ring" style="--pct:0"><span id="admFaceRingPct">0%</span></div>
+                                    <div>
+                                        <div class="fw-bold fs-5" id="admFaceEnrolledCount">0 / 0</div>
+                                        <div class="small text-muted">Students ready for AI scan</div>
+                                        <div class="small text-danger fw-semibold mt-1" id="admFacePendingCount">0 pending</div>
+                                    </div>
+                                </div>
+                                <div class="progress-slim mb-2"><div id="admFaceBar" class="h-100 bg-success" style="width:0%"></div></div>
+                                <div class="small text-muted">Enroll missing front-facing photos so classroom AI scans match everyone reliably.</div>
+                            </div>
+                            <button class="btn btn-sm btn-outline-success rounded-pill w-100 mt-3 fw-semibold" onclick="openHubSubtab('academics-hub','acad-students')">
+                                View Students &amp; Face Status
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- At-Risk Detention Preview + Academic Calendar -->
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="card-clean p-4 h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold text-danger mb-0"><i class="fas fa-triangle-exclamation me-2"></i>At-Risk Students (&lt;75% Attendance)</h6>
+                                <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="openHubSubtab('reports-hub','rep-detention')">View All →</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead class="table-light"><tr><th>Enrollment</th><th>Student</th><th>Class</th><th>Lectures</th><th>Rate</th><th></th></tr></thead>
+                                    <tbody id="adminDetentionPreviewBody"><tr><td colspan="6" class="text-center text-muted py-3">Loading...</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card-clean p-4 h-100">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-calendar-check text-warning me-2"></i>Academic Calendar</h6>
+                            <div id="adminAcademicMilestonesList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 1. TEACHER DASHBOARD ========== -->
+            <section id="view-dashboard" class="app-view d-none">
+                <div class="welcome-banner mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div id="dashAvatar" class="avatar-thumb" style="width:56px;height:56px;font-size:19px;background:var(--indigo-deep);color:var(--gold);">T</div>
+                        <div>
+                            <h4 class="fw-bold mb-1 font-serif brand-heading"><span id="dashGreeting">Welcome back</span>, <span id="dashWelcomeName">Teacher</span>!</h4>
+                            <div class="small text-muted">Academic Session 2026–27 · Ready to mark classroom attendance with AI Multi-Face Recognition</div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-primary rounded-pill px-3 fw-semibold" onclick="switchView('reports-hub')">
+                            <i class="fas fa-chart-column me-1"></i>Reports
+                        </button>
+                        <button class="btn btn-warning fw-bold px-4 py-2 rounded-pill text-dark shadow-sm" onclick="switchView('attendance-hub')">
+                            <i class="fas fa-camera me-2"></i>Launch AI Scanner
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-xl-3"><div class="card-clean stat-card accent-indigo"><div><div class="stat-label">Students</div><div id="statStudents" class="stat-value">0</div></div><div class="stat-icon bg-primary-subtle text-primary"><i class="fas fa-users"></i></div></div></div>
+                    <div class="col-6 col-xl-3"><div class="card-clean stat-card accent-gold"><div><div class="stat-label">Classes</div><div id="statClasses" class="stat-value">0</div></div><div class="stat-icon bg-warning-subtle text-warning-emphasis"><i class="fas fa-chalkboard-teacher"></i></div></div></div>
+                    <div class="col-6 col-xl-3"><div class="card-clean stat-card accent-green"><div><div class="stat-label">Today's Rate</div><div id="statAttendancePct" class="stat-value">0%</div></div><div class="stat-icon bg-success-subtle text-success"><i class="fas fa-check-circle"></i></div></div></div>
+                    <div class="col-6 col-xl-3"><div class="card-clean stat-card accent-red"><div><div class="stat-label">Today's Scans</div><div id="statScans" class="stat-value">0</div></div><div class="stat-icon bg-danger-subtle text-danger"><i class="fas fa-face-smile"></i></div></div></div>
+                </div>
+
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card-clean p-4 h-100">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <h6 class="fw-bold mb-0"><i class="fas fa-chart-line text-primary me-2"></i>14-Day Attendance Trend</h6>
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Trend display mode">
+                                    <button type="button" class="btn btn-outline-primary active" id="trendModeCountBtn" onclick="setTrendMode('count')">Count</button>
+                                    <button type="button" class="btn btn-outline-primary" id="trendModePctBtn" onclick="setTrendMode('pct')">Rate %</button>
+                                </div>
+                            </div>
+                            <div style="height:240px;"><canvas id="trendChart"></canvas></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card-clean p-4 h-100">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-chart-pie text-success me-2"></i>Status Breakdown</h6>
+                            <div style="height:240px;"><canvas id="statusChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-xl-7">
+                        <div class="card-clean p-4 h-100">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-book-open text-primary me-2"></i>Your Classes &amp; Subjects</h6>
+                            <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Subject</th><th>Code</th><th>Class</th><th class="text-end">Quick Take</th></tr></thead><tbody id="dashboardScheduleBody"></tbody></table></div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5">
+                        <div class="card-clean p-4 h-100">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-clock-rotate-left text-success me-2"></i>Today's Recent Scans</h6>
+                            <div id="dashboardRecentList" style="max-height:280px;overflow-y:auto;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 2. TAKE ATTENDANCE HUB (AI SCAN + MANUAL) ========== -->
+            <section id="view-attendance-hub" class="app-view d-none">
+                <div class="pill-tabs">
+                    <button class="pill-tab active" data-subtab="att-ai" onclick="switchSubTab('attendance-hub','att-ai',this)"><i class="fas fa-camera me-1"></i> AI Face Scanner</button>
+                    <button class="pill-tab" data-subtab="att-manual" onclick="switchSubTab('attendance-hub','att-manual',this)"><i class="fas fa-clipboard-check me-1"></i> Manual Roll Call</button>
+                </div>
+
+                <!-- Sub-tab: AI Face Scanner (Mobile Order: Viewport -> Summary -> Table) -->
+                <div id="subtab-att-ai" class="subtab-pane">
+                    <div class="row g-4">
+                        <div class="col-lg-8 order-1">
+                            <div class="card-clean p-4">
+                                <div class="row g-2 mb-3 align-items-end">
+                                    <div class="col-md-4"><label for="scanClassId" class="form-label small fw-semibold mb-1">1. Class</label><select id="scanClassId" class="form-select"></select></div>
+                                    <div class="col-md-5"><label for="scanSubjectId" class="form-label small fw-semibold mb-1">2. Subject</label><select id="scanSubjectId" class="form-select"></select></div>
+                                    <div class="col-md-3">
+                                        <div class="form-check form-switch mb-2" title="Turn off to preview matches without saving to attendance register">
+                                            <input class="form-check-input" type="checkbox" id="saveAttendanceToggle" checked>
+                                            <label class="form-check-label small fw-semibold" for="saveAttendanceToggle">Auto-save</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Source Mode Switcher -->
+                                <div class="d-flex flex-wrap gap-2 mb-3 align-items-center justify-content-between">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button type="button" class="btn btn-sm btn-dark source-mode-btn active" onclick="setScanSource('upload', this)"><i class="fas fa-upload me-1"></i>Upload Photo</button>
+                                        <button type="button" class="btn btn-sm btn-outline-dark source-mode-btn" onclick="setScanSource('webcam', this)"><i class="fas fa-video me-1"></i>Live Camera</button>
+                                        <button type="button" class="btn btn-sm btn-outline-dark source-mode-btn" onclick="setScanSource('rtsp', this)"><i class="fas fa-tower-broadcast me-1"></i>CCTV / RTSP</button>
+                                    </div>
+                                    <div class="form-check form-switch mb-0">
+                                        <input class="form-check-input" type="checkbox" id="voiceGuidanceToggle" checked>
+                                        <label class="form-check-label small fw-semibold" for="voiceGuidanceToggle"><i class="fas fa-volume-high text-primary me-1"></i>Voice feedback</label>
+                                    </div>
+                                </div>
+
+                                <!-- Source 1: Drag & Drop Upload + Mobile Rear Camera Shortcut -->
+                                <div id="src-upload">
+                                    <label id="dropzoneArea" class="dropzone-area d-block mb-3" for="uploadScanInput">
+                                        <i class="fas fa-cloud-arrow-up fa-2x text-success mb-2"></i>
+                                        <div class="fw-bold">Drop classroom photo here, or click to upload</div>
+                                        <div class="small text-muted mb-2">Recognizes 20–50+ students in one clear front-lit shot</div>
+                                        <input type="file" id="uploadScanInput" accept="image/*" hidden>
+                                        <input type="file" id="mobileCameraInput" accept="image/*" capture="environment" hidden>
+                                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 mt-1 d-md-none" onclick="event.preventDefault(); document.getElementById('mobileCameraInput').click();">
+                                            <i class="fas fa-camera me-1"></i>Take Rear Photo
+                                        </button>
+                                    </label>
+                                </div>
+
+                                <!-- Source 3: RTSP CCTV -->
+                                <div id="src-rtsp" class="d-none mb-3">
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-video"></i></span>
+                                        <input type="text" id="rtspUrlInput" class="form-control" placeholder="rtsp://user:pass@192.168.1.50:554/stream1" aria-label="RTSP stream URL">
+                                        <button type="button" id="rtspScanBtn" class="btn btn-dark">Scan CCTV Frame</button>
+                                    </div>
+                                </div>
+
+                                <!-- Result / Live Viewport -->
+                                <div class="camera-viewport">
+                                    <div id="scanProcessingOverlay" class="scan-overlay d-none">
+                                        <div class="spinner-border text-success mb-2" role="status"></div>
+                                        <div class="fw-bold small">Analyzing Classroom Faces...</div>
+                                        <div class="opacity-75" style="font-size:12px;">YuNet detection · SFace 128-d matching</div>
+                                    </div>
+                                    <video id="cameraVideo" autoplay playsinline muted class="d-none"></video>
+                                    <img id="scanResultImg" class="d-none" alt="Scan Result">
+                                    <div id="cameraPlaceholder" class="text-center text-secondary p-4">
+                                        <i class="fas fa-camera fa-3x mb-2 opacity-50"></i>
+                                        <p class="mb-0 small">Annotated classroom result will appear here.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Prominent Controls Directly Below Viewport -->
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+                                    <div id="src-webcam" class="d-none d-flex flex-wrap align-items-center gap-2">
+                                        <button type="button" id="startCamBtn" class="btn btn-outline-primary rounded-pill px-3"><i class="fas fa-video me-1"></i>Start Camera</button>
+                                        <button type="button" id="flipCamBtn" class="btn btn-outline-secondary rounded-pill px-3 d-none"><i class="fas fa-sync-alt me-1"></i>Flip</button>
+                                        <button type="button" id="captureScanBtn" class="btn btn-scan-primary rounded-pill px-4" disabled><i class="fas fa-camera me-1"></i>Capture &amp; Mark Attendance</button>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 ms-auto" onclick="clearScanResult()" title="Clear scan preview">
+                                        <i class="fas fa-rotate-left me-1"></i>Clear / Scan Again
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 order-2">
+                            <div class="card-clean p-4 h-100">
+                                <h6 class="fw-bold mb-3">Live Scan Summary</h6>
+                                <div class="row g-2 mb-3 text-center">
+                                    <div class="col-6"><div class="p-3 rounded-3 bg-primary-subtle text-primary"><div id="scanDetectedCount" class="fs-2 fw-bold">0</div><div class="small fw-semibold">Detected</div></div></div>
+                                    <div class="col-6"><div class="p-3 rounded-3 bg-success-subtle text-success"><div id="scanRecognizedCount" class="fs-2 fw-bold">0</div><div class="small fw-semibold">Recognized</div></div></div>
+                                    <div class="col-6"><div class="p-2 rounded-3 bg-warning-subtle text-warning-emphasis"><div id="scanUnknownCount" class="fs-5 fw-bold">0</div><div style="font-size:12px;" class="fw-semibold">Unmatched</div></div></div>
+                                    <div class="col-6"><div class="p-2 rounded-3 bg-light text-dark border"><div id="scanMatchRate" class="fs-5 fw-bold">0%</div><div style="font-size:12px;" class="fw-semibold text-muted">Match Rate</div></div></div>
+                                </div>
+                                <div id="scanStatusMsg" class="small text-muted mb-2">Ready to scan. Select a class and upload or capture a photo.</div>
+                                <button type="button" id="reviewUnmatchedBtn" class="btn btn-sm btn-outline-warning text-dark w-100 rounded-pill mb-3 d-none fw-semibold" onclick="openHubSubtab('attendance-hub','att-manual')">
+                                    <i class="fas fa-clipboard-check me-1"></i>Review Unmatched in Manual Roll Call →
+                                </button>
+                                <div id="recognizedChipsList" style="max-height: 360px; overflow-y: auto;"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 order-3">
+                            <div class="card-clean p-4">
+                                <h6 class="fw-bold mb-3">Today's Recorded Students (Selected Class)</h6>
+                                <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Enrollment</th><th>Name</th><th>Time</th><th>Confidence</th><th>Status</th></tr></thead><tbody id="scanTodayBody"></tbody></table></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-tab: Manual Roll Call (Auto-loads saved status + Bulk Transaction + Undo) -->
+                <div id="subtab-att-manual" class="subtab-pane d-none">
+                    <div class="card-clean p-3 mb-3">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-md-4"><label for="manualClassId" class="form-label small fw-semibold mb-1">Class</label><select id="manualClassId" class="form-select"></select></div>
+                            <div class="col-md-4"><label for="manualSubjectId" class="form-label small fw-semibold mb-1">Subject</label><select id="manualSubjectId" class="form-select"></select></div>
+                            <div class="col-md-3"><label for="manualDate" class="form-label small fw-semibold mb-1">Date</label><input type="date" id="manualDate" class="form-control"></div>
+                            <div class="col-md-1"><button type="button" class="btn btn-outline-primary w-100" onclick="loadManualAttendanceList()" title="Reload saved sheet" aria-label="Reload attendance sheet"><i class="fas fa-rotate"></i></button></div>
+                        </div>
+                    </div>
+                    <div class="card-clean p-3 mb-3 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <input type="text" id="manualSearchInput" class="form-control form-control-sm" style="width:200px;" placeholder="Filter name or ID..." aria-label="Filter students" oninput="filterManualRows()">
+                            <span class="badge badge-contrast-primary px-2 py-2" id="manualCountProgress">Marked: 0 / 0</span>
+                            <span class="badge badge-contrast-success px-2 py-2" id="manualCountPresent">Present: 0</span>
+                            <span class="badge badge-contrast-danger px-2 py-2" id="manualCountAbsent">Absent: 0</span>
+                            <span class="badge badge-contrast-warning px-2 py-2" id="manualCountLate">Late: 0</span>
+                            <span class="badge badge-contrast-info px-2 py-2" id="manualCountExcused">Excused: 0</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" id="manualUndoBulkBtn" class="btn btn-sm btn-outline-secondary d-none" onclick="undoBulkManual()"><i class="fas fa-rotate-left me-1"></i>Undo Bulk</button>
+                            <button type="button" class="btn btn-sm btn-outline-success fw-semibold" onclick="bulkMarkManual('Present')"><i class="fas fa-check-double me-1"></i>All Present</button>
+                            <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="bulkMarkManual('Absent')"><i class="fas fa-xmark me-1"></i>All Absent</button>
+                        </div>
+                    </div>
+                    <div class="card-clean p-3"><div class="table-responsive"><table class="table align-middle mb-0"><thead class="table-light"><tr><th>Enrollment</th><th>Student</th><th>Mark Status</th></tr></thead><tbody id="manualAttBody"><tr><td colspan="3" class="text-center text-muted py-4">Select a class to auto-load roster &amp; saved attendance</td></tr></tbody></table></div></div>
+                </div>
+            </section>
+
+            <!-- ========== 3. STUDENTS & CLASSES HUB ========== -->
+            <section id="view-academics-hub" class="app-view d-none">
+                <div class="pill-tabs">
+                    <button class="pill-tab active" data-subtab="acad-students" onclick="switchSubTab('academics-hub','acad-students',this); loadStudents();"><i class="fas fa-user-graduate me-1"></i> Students &amp; Faces</button>
+                    <button class="pill-tab" data-subtab="acad-classes" onclick="switchSubTab('academics-hub','acad-classes',this); renderAcademicsTables();"><i class="fas fa-chalkboard me-1"></i> Classes &amp; Subjects</button>
+                    <button class="pill-tab" data-subtab="acad-timetable" onclick="switchSubTab('academics-hub','acad-timetable',this); loadTimetable();"><i class="fas fa-calendar-days me-1"></i> Timetable</button>
+                </div>
+
+                <div id="subtab-acad-students" class="subtab-pane">
+                    <!-- Stage 1: Class-First Cards Directory (solves 7-8 classes / 500+ students) -->
+                    <div id="studentsClassesDirectory">
+                        <div class="card-clean p-3 mb-3 d-flex flex-wrap gap-3 align-items-center justify-content-between">
+                            <div class="global-search-wrap">
+                                <div class="input-group input-group-sm">
+                                    <span class="input-group-text bg-white border-end-0"><i class="fas fa-magnifying-glass text-muted"></i></span>
+                                    <input type="text" id="globalStudentSearch" class="form-control border-start-0" placeholder="Find any student across all classes (name or ID)..." autocomplete="off" oninput="onGlobalStudentSearch(this.value)">
+                                </div>
+                                <div id="globalStudentResults" class="global-search-results d-none"></div>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <span id="dirTotalClassesPill" class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill">0 Classes</span>
+                                <span id="dirTotalStudentsPill" class="badge bg-light text-dark border px-3 py-2 rounded-pill">0 Students</span>
+                                <span id="dirPendingFacesPill" class="badge bg-warning-subtle text-warning-emphasis px-3 py-2 rounded-pill d-none">0 Face Pending</span>
+                                <button class="btn btn-primary btn-sm fw-semibold rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#registerStudentModal"><i class="fas fa-user-plus me-1"></i>Register Student + Face</button>
+                            </div>
+                        </div>
+                        <div id="classCardsGrid" class="class-cards-grid">
+                            <div class="card-clean p-4 text-center text-muted small">Loading classes...</div>
+                        </div>
+                    </div>
+
+                    <!-- Stage 2: Single-Class Student Roster (drill-down view) -->
+                    <div id="studentsRosterView" class="d-none">
+                        <div class="drilldown-header">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-semibold" onclick="showClassesDirectory()">
+                                    <i class="fas fa-arrow-left me-1"></i>All Classes
+                                </button>
+                                <div class="vr d-none d-sm-block mx-1"></div>
+                                <select id="studentFilterClass" class="form-select form-select-sm fw-semibold" style="width: 220px;"><option value="">All Classes</option></select>
+                                <span id="rosterClassMeta" class="small text-muted d-none d-md-inline"></span>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" onclick="scanActiveRosterClass()">
+                                    <i class="fas fa-camera me-1"></i>Scan This Class
+                                </button>
+                                <button class="btn btn-primary btn-sm fw-semibold rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#registerStudentModal">
+                                    <i class="fas fa-user-plus me-1"></i>Add Student
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="card-clean p-3 mb-3 d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <input type="text" id="studentSearchInput" class="form-control form-control-sm" style="width: 210px;" placeholder="Search inside this class...">
+                                <div class="d-flex gap-1">
+                                    <button type="button" class="filter-pill-btn active" data-face-filter="all" onclick="setFaceFilter('all', this)">All</button>
+                                    <button type="button" class="filter-pill-btn" data-face-filter="enrolled" onclick="setFaceFilter('enrolled', this)">Face Ready</button>
+                                    <button type="button" class="filter-pill-btn" data-face-filter="pending" onclick="setFaceFilter('pending', this)">Pending</button>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <select id="studentSortSelect" class="form-select form-select-sm" style="width: 155px;" onchange="state.studentPage = 1; renderStudentsTable();">
+                                    <option value="name">Sort: Name A–Z</option>
+                                    <option value="enrollment">Sort: Enrollment</option>
+                                    <option value="pending">Sort: Pending First</option>
+                                </select>
+                                <span id="studentsFilterSummary" class="small text-muted fw-semibold d-none d-md-inline">0 shown</span>
+                            </div>
+                        </div>
+                        <div class="card-clean p-3">
+                            <div class="table-responsive"><table class="table align-middle mb-0"><thead class="table-light"><tr><th>Student</th><th>Enrollment</th><th>Class</th><th>Face Status</th><th>Last Scan</th><th>Action</th></tr></thead><tbody id="studentsTableBody"></tbody></table></div>
+                            <div id="studentsPagination" class="pagination-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="subtab-acad-classes" class="subtab-pane d-none">
+                    <div class="row g-4 master-detail-row">
+                        <!-- LEFT: Master Classes List -->
+                        <div class="col-lg-5 col-xl-4">
+                            <div class="card-clean md-panel">
+                                <div class="md-panel-header">
+                                    <div>
+                                        <h6 class="fw-bold mb-0">Classes</h6>
+                                        <div id="classesCountMeta" class="small text-muted">0 classes</div>
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold" onclick="openClassModal()">
+                                        <i class="fas fa-plus me-1"></i>Add Class
+                                    </button>
+                                </div>
+                                <div class="px-3 pb-2">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-magnifying-glass text-muted"></i></span>
+                                        <input type="text" id="classesSearchInput" class="form-control border-start-0" placeholder="Search classes..." aria-label="Search classes" oninput="renderMasterClassesList()">
+                                    </div>
+                                </div>
+                                <div id="classesMasterList" class="md-scroll-body px-3 pb-3"></div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: Detail Subjects Table -->
+                        <div class="col-lg-7 col-xl-8">
+                            <div class="card-clean md-panel">
+                                <div class="md-panel-header">
+                                    <div class="min-width-0">
+                                        <h6 id="subjectsPanelTitle" class="fw-bold mb-0 text-truncate">All Subjects</h6>
+                                        <div id="subjectsCountMeta" class="small text-muted">Select a class to filter</div>
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                                        <button type="button" id="subjectsShowAllBtn" class="btn btn-sm btn-outline-secondary rounded-pill px-3 d-none" onclick="selectMasterClass('')">Show All</button>
+                                        <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold" onclick="openSubjectModal()">
+                                            <i class="fas fa-plus me-1"></i>Add Subject
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="px-3 pb-2">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white border-end-0"><i class="fas fa-magnifying-glass text-muted"></i></span>
+                                        <input type="text" id="subjectsSearchInput" class="form-control border-start-0" placeholder="Search subject name, code, or faculty..." aria-label="Search subjects" oninput="renderDetailSubjectsTable()">
+                                    </div>
+                                </div>
+                                <div class="md-scroll-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-sm align-middle mb-0">
+                                            <thead class="table-light sticky-top">
+                                                <tr>
+                                                    <th class="ps-3">Subject</th>
+                                                    <th>Code</th>
+                                                    <th id="subjClassColHead">Class &amp; Sem</th>
+                                                    <th>Faculty</th>
+                                                    <th class="text-end pe-3">Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="subjectsTableBody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="subtab-acad-timetable" class="subtab-pane d-none">
+                    <div class="card-clean p-3 mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <label for="ttFilterClassId" class="small fw-semibold text-muted mb-0">Class:</label>
+                            <select id="ttFilterClassId" class="form-select form-select-sm" style="min-width:220px;" onchange="loadTimetable()">
+                                <option value="">All Classes</option>
+                            </select>
+                            <span id="ttSlotCountMeta" class="small text-muted ms-1">0 slots</span>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <div class="btn-group btn-group-sm" role="group" aria-label="Timetable view mode">
+                                <button type="button" class="btn btn-outline-primary active" id="ttViewGridBtn" onclick="toggleTimetableMode('teacher','grid')"><i class="fas fa-grip me-1"></i>Grid</button>
+                                <button type="button" class="btn btn-outline-primary" id="ttViewTableBtn" onclick="toggleTimetableMode('teacher','table')"><i class="fas fa-list me-1"></i>Table</button>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold" onclick="openTimetableModal()">
+                                <i class="fas fa-plus me-1"></i>Add Slot
+                            </button>
+                        </div>
+                    </div>
+                    <div id="timetableGridWrap" class="card-clean p-3 mb-3"><div id="timetableGrid" class="timetable-grid"></div></div>
+                    <div id="timetableTableWrap" class="card-clean p-3 d-none"><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Day</th><th>Time</th><th>Class &amp; Sem</th><th>Subject</th><th>Teacher</th><th>Room</th><th class="text-end">Actions</th></tr></thead><tbody id="timetableBody"></tbody></table></div></div>
+                </div>
+            </section>
+
+            <!-- ========== 4. REPORTS & LEAVES HUB ========== -->
+            <section id="view-reports-hub" class="app-view d-none">
+                <div class="pill-tabs">
+                    <button class="pill-tab active" data-subtab="rep-records" onclick="switchSubTab('reports-hub','rep-records',this); loadAttendanceReport();"><i class="fas fa-table me-1"></i> Attendance Records</button>
+                    <button class="pill-tab" data-subtab="rep-detention" onclick="switchSubTab('reports-hub','rep-detention',this); loadDetentionList();"><i class="fas fa-triangle-exclamation me-1"></i> Detention (&lt;75%)</button>
+                    <button class="pill-tab" data-subtab="rep-leaves" onclick="switchSubTab('reports-hub','rep-leaves',this); loadTeacherLeaves();"><i class="fas fa-envelope-open-text me-1"></i> Leave Requests <span id="repLeavesTabBadge" class="badge bg-warning text-dark rounded-pill ms-1 d-none">0</span></button>
+                </div>
+
+                <!-- Correct Flow: Filter Bar -> KPIs -> Filtered Chart -> Paginated Table -->
+                <div id="subtab-rep-records" class="subtab-pane">
+                    <div class="card-clean p-3 mb-3 d-flex flex-wrap gap-2 align-items-end justify-content-between no-print">
+                        <div class="d-flex flex-wrap gap-2 align-items-end">
+                            <div><label for="reportClassId" class="form-label small fw-semibold mb-1">Class</label><select id="reportClassId" class="form-select form-select-sm" onchange="loadAttendanceReport()"><option value="">All Classes</option></select></div>
+                            <div><label for="reportDateFrom" class="form-label small fw-semibold mb-1">From</label><input type="date" id="reportDateFrom" class="form-control form-control-sm" onchange="loadAttendanceReport()"></div>
+                            <div><label for="reportDateTo" class="form-label small fw-semibold mb-1">To</label><input type="date" id="reportDateTo" class="form-control form-control-sm" onchange="loadAttendanceReport()"></div>
+                            <div><label for="reportStatusFilter" class="form-label small fw-semibold mb-1">Status</label><select id="reportStatusFilter" class="form-select form-select-sm" onchange="state.reportPage=1; renderReportRows()"><option value="">All</option><option>Present</option><option>Absent</option><option>Late</option><option>Excused</option></select></div>
+                            <div><label for="reportSearchInput" class="form-label small fw-semibold mb-1">Search</label><input type="text" id="reportSearchInput" class="form-control form-control-sm" placeholder="Student / enrollment..." oninput="state.reportPage=1; renderReportRows()"></div>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="loadAttendanceReport()"><i class="fas fa-filter me-1"></i>Apply</button>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>Print</button>
+                            <button type="button" class="btn btn-outline-success btn-sm" onclick="exportReportCSV()"><i class="fas fa-file-csv me-1"></i>Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6 col-md-3"><div class="mini-kpi"><div class="mk-val text-primary" id="repStatTotal">0</div><div class="mk-lbl">Total Records</div></div></div>
+                        <div class="col-6 col-md-3"><div class="mini-kpi"><div class="mk-val text-success" id="repStatPresentPct">0%</div><div class="mk-lbl">Present Rate</div></div></div>
+                        <div class="col-6 col-md-3"><div class="mini-kpi"><div class="mk-val text-warning-emphasis" id="repStatAiPct">0%</div><div class="mk-lbl">AI Face Scans</div></div></div>
+                        <div class="col-6 col-md-3"><div class="mini-kpi"><div class="mk-val text-secondary" id="repStatManual">0</div><div class="mk-lbl">Manual Marks</div></div></div>
+                    </div>
+                    <div class="card-clean p-4 mb-3 no-print">
+                        <h6 class="fw-bold mb-3"><i class="fas fa-chart-column text-primary me-2"></i>Filtered Attendance Rate (%) <span class="small fw-normal text-muted ms-1">· Dashed line = 75% target</span></h6>
+                        <div style="height:210px;"><canvas id="classRateChart"></canvas></div>
+                    </div>
+                    <div class="card-clean p-3">
+                        <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Date</th><th>Enrollment</th><th>Student</th><th>Class</th><th>Subject</th><th>Method</th><th>Status</th></tr></thead><tbody id="reportTableBody"></tbody></table></div>
+                        <div id="reportPagination" class="pagination-bar"></div>
+                    </div>
+                </div>
+
+                <div id="subtab-rep-detention" class="subtab-pane d-none">
+                    <div class="card-clean p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold text-danger mb-0"><i class="fas fa-triangle-exclamation me-2"></i>Students Below 75% Attendance</h6>
+                                <div class="small text-muted">Shows exact consecutive classes needed to return to safe standing.</div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2 no-print">
+                                <input type="text" id="detentionSearchInput" class="form-control form-control-sm" style="width:200px;" placeholder="Filter student / class..." aria-label="Filter detention list" oninput="renderDetentionRows()">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="fas fa-print me-1"></i>Print</button>
+                                <button type="button" class="btn btn-outline-success btn-sm" onclick="exportDetentionCSV()"><i class="fas fa-file-csv me-1"></i>CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Enrollment</th><th>Name</th><th>Class</th><th>Present / Total</th><th>Rate</th><th>Classes Needed</th><th class="text-end no-print">Actions</th></tr></thead><tbody id="detentionTableBody"></tbody></table></div>
+                    </div>
+                </div>
+
+                <div id="subtab-rep-leaves" class="subtab-pane d-none">
+                    <div class="card-clean p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h6 class="fw-bold mb-0">Student Leave Applications</h6>
+                            <div class="d-flex flex-wrap gap-1" role="group" aria-label="Filter leave status">
+                                <button type="button" class="filter-pill-btn active" data-leave-filter="Pending" onclick="setLeaveFilter('Pending', this)">Pending</button>
+                                <button type="button" class="filter-pill-btn" data-leave-filter="Approved" onclick="setLeaveFilter('Approved', this)">Approved</button>
+                                <button type="button" class="filter-pill-btn" data-leave-filter="Rejected" onclick="setLeaveFilter('Rejected', this)">Rejected</button>
+                                <button type="button" class="filter-pill-btn" data-leave-filter="All" onclick="setLeaveFilter('All', this)">All</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive"><table class="table align-middle mb-0"><thead class="table-light"><tr><th>Student</th><th>Class</th><th>Dates</th><th>Reason</th><th>Status</th><th>Remarks</th><th class="text-end">Action</th></tr></thead><tbody id="teacherLeavesBody"></tbody></table></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== 5. NOTICES & FACULTY HUB ========== -->
+            <section id="view-comms-hub" class="app-view d-none">
+                <div class="pill-tabs">
+                    <button class="pill-tab active" data-subtab="comm-remarks" onclick="switchSubTab('comms-hub','comm-remarks',this); loadCommsView();"><i class="fas fa-bullhorn me-1"></i> Remarks &amp; Alerts</button>
+                    <button id="adminTabBtn" class="pill-tab d-none" data-subtab="comm-admin" onclick="switchSubTab('comms-hub','comm-admin',this); loadAdminManage();"><i class="fas fa-users-cog me-1"></i> Faculty &amp; Departments</button>
+                </div>
+
+                <div id="subtab-comm-remarks" class="subtab-pane">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <div class="card-clean p-4 mb-4">
+                                <h6 class="fw-bold mb-3"><i class="fas fa-comment-dots text-primary me-2"></i>Add Student Remark</h6>
+                                <form id="addRemarkForm">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-7">
+                                            <label for="remarkClassFilter" class="form-label small fw-semibold mb-1">Filter Class</label>
+                                            <select id="remarkClassFilter" class="form-select form-select-sm" onchange="populateRemarkStudents()"><option value="">All Classes</option></select>
+                                        </div>
+                                        <div class="col-5">
+                                            <label for="remarkType" class="form-label small fw-semibold mb-1">Category</label>
+                                            <select id="remarkType" class="form-select form-select-sm"><option value="general">General</option><option value="academic">Academic</option><option value="appreciation">Appreciation</option><option value="discipline">Discipline</option></select>
+                                        </div>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label for="remarkStudentSearch" class="form-label small fw-semibold mb-1">Find Student *</label>
+                                        <input type="text" id="remarkStudentSearch" class="form-control form-control-sm mb-1" placeholder="Type name or enrollment to narrow list..." oninput="populateRemarkStudents()">
+                                        <select id="remarkStudentId" class="form-select form-select-sm" aria-label="Select student for remark" required></select>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="remarkText" class="form-label small fw-semibold mb-1">Remark *</label>
+                                        <textarea id="remarkText" class="form-control form-control-sm" rows="2" placeholder="Write remark for student &amp; parent..." required></textarea>
+                                    </div>
+                                    <button class="btn btn-brand-primary btn-sm rounded-pill px-3 fw-semibold" type="submit"><i class="fas fa-paper-plane me-1"></i>Post Remark</button>
+                                </form>
+                            </div>
+                            <div class="card-clean p-4">
+                                <h6 class="fw-bold mb-3"><i class="fas fa-bell text-warning me-2"></i>Broadcast Notification</h6>
+                                <form id="sendNotifForm">
+                                    <div id="notifAllClassesWrap" class="form-check form-switch mb-2 d-none">
+                                        <input class="form-check-input" type="checkbox" id="notifAllClassesToggle" onchange="toggleNotifScope()">
+                                        <label class="form-check-label small fw-semibold" for="notifAllClassesToggle">Send campus-wide (all classes &amp; parents)</label>
+                                    </div>
+                                    <div id="notifClassGroup" class="mb-2">
+                                        <label for="notifClassId" class="form-label small fw-semibold mb-1">Target Class *</label>
+                                        <select id="notifClassId" class="form-select form-select-sm" required></select>
+                                    </div>
+                                    <div class="mb-2">
+                                        <label for="notifTitle" class="form-label small fw-semibold mb-1">Title *</label>
+                                        <input type="text" id="notifTitle" class="form-control form-control-sm" placeholder="e.g. Mid-Sem Exam Schedule" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="notifMessage" class="form-label small fw-semibold mb-1">Message *</label>
+                                        <textarea id="notifMessage" class="form-control form-control-sm" rows="2" placeholder="Announcement message..." required></textarea>
+                                    </div>
+                                    <button class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold text-dark" type="submit"><i class="fas fa-bullhorn me-1"></i>Send Notification</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <div class="card-clean p-4 h-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <div class="btn-group btn-group-sm" role="group" aria-label="Feed view">
+                                        <button type="button" class="btn btn-outline-primary active" id="feedRemarksBtn" onclick="switchCommsFeed('remarks')"><i class="fas fa-comment-dots me-1"></i>Recent Remarks</button>
+                                        <button type="button" class="btn btn-outline-primary" id="feedSentBtn" onclick="switchCommsFeed('sent')"><i class="fas fa-bell me-1"></i>Sent Notices</button>
+                                    </div>
+                                    <span id="commsFeedCount" class="small text-muted">0 items</span>
+                                </div>
+                                <div id="remarksListContainer" style="max-height:540px;overflow-y:auto;"></div>
+                                <div id="sentNoticesContainer" class="d-none" style="max-height:540px;overflow-y:auto;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="subtab-comm-admin" class="subtab-pane d-none">
+                    <!-- Clean Inner Sub-Tabs for Admin Manage -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <div class="inner-seg-tabs" role="tablist" aria-label="Admin management sections">
+                            <button type="button" class="inner-seg-btn active" data-adm-tab="faculty" onclick="switchAdminInnerTab('faculty', this)"><i class="fas fa-chalkboard-user me-1"></i>Faculty &amp; Staff <span id="admTabCountUsers" class="badge bg-secondary-subtle text-dark ms-1">0</span></button>
+                            <button type="button" class="inner-seg-btn" data-adm-tab="departments" onclick="switchAdminInnerTab('departments', this)"><i class="fas fa-building-columns me-1"></i>Departments <span id="admTabCountDepts" class="badge bg-secondary-subtle text-dark ms-1">0</span></button>
+                            <button type="button" class="inner-seg-btn" data-adm-tab="parents" onclick="switchAdminInnerTab('parents', this)"><i class="fas fa-people-roof me-1"></i>Parents &amp; Guardians <span id="admTabCountParents" class="badge bg-secondary-subtle text-dark ms-1">0</span></button>
+                        </div>
+                    </div>
+
+                    <!-- Tab 1: Faculty & Staff -->
+                    <div id="admInnerFaculty" class="card-clean p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold mb-0">Faculty &amp; Admin Accounts</h6>
+                                <div class="small text-muted">Manage access, roles, department tags, and account status.</div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold" onclick="openUserModal()">
+                                <i class="fas fa-user-plus me-1"></i>Add Faculty / Admin
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Role</th><th>Dept / Phone</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+                                <tbody id="adminUsersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Departments -->
+                    <div id="admInnerDepartments" class="card-clean p-4 d-none">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold mb-0">Academic Departments</h6>
+                                <div class="small text-muted">Organize faculty and institutional units cleanly.</div>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold" onclick="openDeptModal()">
+                                <i class="fas fa-plus me-1"></i>Add Department
+                            </button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light"><tr><th>Department Name</th><th>Code</th><th class="text-end">Actions</th></tr></thead>
+                                <tbody id="adminDeptsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Parents & Guardians -->
+                    <div id="admInnerParents" class="card-clean p-4 d-none">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <h6 class="fw-bold mb-0">Parent &amp; Guardian Accounts</h6>
+                                <div class="small text-muted">Create parent logins and link or unlink children directly on each row.</div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 fw-semibold" onclick="openLinkParentModal()">
+                                    <i class="fas fa-link me-1"></i>Link Child
+                                </button>
+                                <button type="button" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold" onclick="openParentModal()">
+                                    <i class="fas fa-user-plus me-1"></i>Add Parent
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead class="table-light"><tr><th>Parent / Contact</th><th>Linked Children</th><th class="text-end">Actions</th></tr></thead>
+                                <tbody id="adminParentsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== STUDENT PORTAL ========== -->
+            <section id="view-student-home" class="app-view d-none">
+                <div class="welcome-banner mb-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div id="stAvatar" class="avatar-thumb" style="width:58px;height:58px;font-size:20px;background:var(--indigo-deep);color:var(--gold);">S</div>
+                        <div>
+                            <h4 class="fw-bold mb-1 font-serif brand-heading"><span id="stGreeting">Welcome back</span>, <span id="stWelcomeName">Student</span>!</h4>
+                            <div class="small text-muted"><span id="stWelcomeMeta" class="badge bg-primary me-2">Class</span><span id="stWelcomeEnroll"></span></div>
+                        </div>
+                    </div>
+                    <button class="btn btn-brand-primary rounded-pill px-4 fw-semibold" onclick="switchView('student-timetable')">
+                        <i class="fas fa-calendar-days me-2"></i>Class Timetable
+                    </button>
+                </div>
+                <div id="studentDetentionBanner" class="alert alert-danger d-none mb-4" role="alert"><i class="fas fa-triangle-exclamation me-2"></i><strong>Detention Alert:</strong> Attendance is below 75%. Use the predictor below to plan your recovery.</div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-5"><div class="card-clean p-4 d-flex align-items-center gap-4 h-100"><div id="stRing" class="att-ring" style="--pct:0"><span id="stPct">0%</span></div><div><div class="stat-label" data-i18n="st.overall">Overall Attendance</div><div id="stCount" class="fs-5 fw-bold">0 / 0</div><div id="stClass" class="small text-muted">-</div><div id="stGoalCalc" class="small fw-semibold mt-1 text-primary">-</div></div></div></div>
+                    <div class="col-md-3"><div class="card-clean stat-card accent-gold h-100"><div><div class="stat-label" data-i18n="st.face">Face Biometric</div><div id="stFaceStatus" class="fs-5 fw-bold">-</div><div id="stFaceSub" class="small text-muted">Status</div></div><div class="stat-icon bg-warning-subtle text-warning-emphasis"><i class="fas fa-user-check"></i></div></div></div>
+                    <div class="col-md-4"><div class="card-clean stat-card accent-indigo h-100"><div><div class="stat-label" data-i18n="st.lateAbsent">Late / Absent</div><div id="stLateAbsent" class="fs-5 fw-bold">0 / 0</div><div class="small text-muted" data-i18n="st.term">Current term</div></div><div class="stat-icon bg-info-subtle text-info"><i class="fas fa-clock"></i></div></div></div>
+                </div>
+
+                <!-- 75% Attendance Predictor -->
+                <div class="predictor-card mb-4">
+                    <div class="row align-items-center g-3">
+                        <div class="col-lg-5">
+                            <div class="fw-bold text-primary small text-uppercase mb-1"><i class="fas fa-calculator me-1"></i><span data-i18n="st.predTitle">75% Attendance Predictor</span></div>
+                            <div class="small text-muted" data-i18n="st.predSub">Simulate upcoming classes to see how attending or missing lectures impacts your eligibility.</div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                <span>Miss</span>
+                                <span id="predDeltaLabel" class="text-primary">No change (0)</span>
+                                <span>Attend</span>
+                            </div>
+                            <input type="range" id="stPredictorSlider" class="form-range" min="-15" max="20" value="0" oninput="updateStudentPredictor()">
+                        </div>
+                        <div class="col-lg-3 text-lg-end">
+                            <div id="stPredictorResult" class="predictor-result-pill bg-light text-dark border">Projected: --%</div>
+                            <div id="stPredictorHint" class="small text-muted mt-1">Slide to simulate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3"><div class="quick-action-tile primary-tile" role="button" tabindex="0" onclick="switchView('student-timetable')"><i class="fas fa-calendar-days"></i><div class="fw-bold small">Class Timetable</div><div class="opacity-75" style="font-size:12px;">Weekly grid</div></div></div>
+                    <div class="col-6 col-md-3"><div class="quick-action-tile" role="button" tabindex="0" onclick="switchView('student-leaves')"><i class="fas fa-calendar-plus"></i><div class="fw-bold small">Apply for Leave</div><div class="text-muted" style="font-size:12px;">Submit &amp; track</div></div></div>
+                    <div class="col-6 col-md-3"><div class="quick-action-tile" role="button" tabindex="0" onclick="openProfileModal()"><i class="fas fa-user-shield"></i><div class="fw-bold small">Profile &amp; Password</div><div class="text-muted" style="font-size:12px;">Account security</div></div></div>
+                    <div class="col-6 col-md-3"><div class="quick-action-tile" role="button" tabindex="0" onclick="loadStudentPortal(); showToast('Attendance refreshed');"><i class="fas fa-rotate"></i><div class="fw-bold small">Refresh Status</div><div class="text-muted" style="font-size:12px;">Sync live data</div></div></div>
+                </div>
+
+                <div class="card-clean p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0"><i class="fas fa-chalkboard-user text-primary me-2"></i>Today's Classes (<span id="stTodayWeekday">-</span>)</h6>
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" onclick="switchView('student-timetable')">Full Timetable →</button>
+                    </div>
+                    <div id="stTodayClassesList" class="row g-3"></div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="card-clean p-4 mb-4"><h6 class="fw-bold mb-3" data-i18n="st.subjects">Subject-Wise Attendance</h6><div id="stSubjectsList"></div></div>
+                        <div class="card-clean p-4 mb-4"><h6 class="fw-bold mb-3" data-i18n="st.remarks">Faculty Remarks</h6><div id="stRemarksList"></div></div>
+                        <div class="card-clean p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0" data-i18n="st.notifs">Notifications</h6>
+                                <button type="button" id="stMarkAllReadBtn" class="btn btn-sm btn-link p-0 small d-none" onclick="markAllStudentRead()" data-i18n="common.markAllRead">Mark all read</button>
+                            </div>
+                            <div id="stNotificationsList"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="card-clean p-4 h-100">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                <h6 class="fw-bold mb-0" data-i18n="st.history">Recent Attendance History</h6>
+                                <div class="d-flex flex-wrap gap-1 align-items-center">
+                                    <button type="button" class="filter-pill-btn active" data-st-hist-filter="All" onclick="setStudentHistoryFilter('All', this)">All</button>
+                                    <button type="button" class="filter-pill-btn" data-st-hist-filter="Present" onclick="setStudentHistoryFilter('Present', this)">Present</button>
+                                    <button type="button" class="filter-pill-btn" data-st-hist-filter="Absent" onclick="setStudentHistoryFilter('Absent', this)">Absent</button>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill ms-1 no-print" onclick="window.print()" title="Print attendance summary"><i class="fas fa-print"></i></button>
+                                </div>
+                            </div>
+                            <div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Date</th><th>Subject</th><th>Time</th><th>Method</th><th>Status</th></tr></thead><tbody id="stHistoryBody"></tbody></table></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-student-timetable" class="app-view d-none">
+                <div class="card-clean p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <h6 class="fw-bold mb-0"><i class="fas fa-calendar-days text-primary me-2"></i><span data-i18n="st.ttTitle">Weekly Class Timetable</span></h6>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-primary active" id="stTtViewGridBtn" onclick="toggleTimetableMode('student','grid')"><i class="fas fa-grip me-1"></i>Grid</button>
+                            <button type="button" class="btn btn-outline-primary" id="stTtViewTableBtn" onclick="toggleTimetableMode('student','table')"><i class="fas fa-list me-1"></i>Table</button>
+                        </div>
+                    </div>
+                    <div id="stTimetableGridWrap"><div id="stTimetableGrid" class="timetable-grid"></div></div>
+                    <div id="stTimetableTableWrap" class="table-responsive d-none"><table class="table align-middle mb-0"><thead class="table-light"><tr><th>Day</th><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead><tbody id="stTimetableBody"></tbody></table></div>
+                </div>
+            </section>
+
+            <section id="view-student-leaves" class="app-view d-none">
+                <div class="row g-4">
+                    <div class="col-lg-5"><div class="card-clean p-4"><h6 class="fw-bold mb-3" data-i18n="st.applyLeave">Apply for Leave</h6><form id="studentLeaveForm"><div class="row g-2 mb-3"><div class="col-6"><label for="leaveFrom" class="form-label small fw-semibold" data-i18n="common.from">From Date</label><input type="date" id="leaveFrom" class="form-control" required></div><div class="col-6"><label for="leaveTo" class="form-label small fw-semibold" data-i18n="common.to">To Date</label><input type="date" id="leaveTo" class="form-control" required></div></div><div class="mb-3"><label for="leaveReason" class="form-label small fw-semibold" data-i18n="common.reason">Reason</label><textarea id="leaveReason" class="form-control" rows="3" placeholder="Brief reason for leave..." required></textarea></div><button type="submit" class="btn btn-brand-primary w-100 rounded-pill fw-semibold" data-i18n="st.submitLeave">Submit Application</button></form></div></div>
+                    <div class="col-lg-7"><div class="card-clean p-4"><h6 class="fw-bold mb-3" data-i18n="st.leaveHistory">My Leave History</h6><div class="table-responsive"><table class="table table-sm align-middle mb-0"><thead class="table-light"><tr><th>Dates</th><th>Reason</th><th>Status</th><th>Remarks</th></tr></thead><tbody id="stLeavesBody"></tbody></table></div></div></div>
+                </div>
+            </section>
+
+            <!-- ========== PARENT PORTAL ========== -->
+            <section id="view-parent-home" class="app-view d-none">
+                <!-- Clickable Child Switcher Pills + Compact Notices Toggle -->
+                <div class="card-clean p-3 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div id="parentChildPills" class="d-flex flex-wrap align-items-center gap-2"></div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button type="button" id="parentNotifToggleBtn" class="btn btn-sm btn-outline-warning text-dark rounded-pill px-3 d-none" onclick="document.getElementById('parentNotificationsBar').classList.toggle('d-none')">
+                            <i class="fas fa-bell me-1"></i><span id="parentUnreadText">0 unread notices</span>
+                        </button>
+                        <button type="button" id="parentMarkAllReadBtn" class="btn btn-sm btn-outline-primary rounded-pill px-3 d-none" onclick="markAllParentRead()">
+                            <i class="fas fa-check-double me-1"></i>Mark All Read <span id="parentUnreadBadge" class="badge bg-danger ms-1 d-none">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="parentNotificationsBar" class="mb-3 d-none"></div>
+                <div id="parentActiveChildSummary" class="mb-4"></div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card-clean p-4 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="fw-bold mb-0"><i class="fas fa-calendar-alt text-primary me-2"></i><span data-i18n="par.calendar">Monthly Calendar</span></h6>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="shiftParentMonth(-1)" aria-label="Previous month"><i class="fas fa-chevron-left"></i></button>
+                                    <span id="parentCalTitle" class="fw-bold small text-center" style="min-width:120px;">Month</span>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary" onclick="shiftParentMonth(1)" aria-label="Next month"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div id="parentCalSummary" class="d-flex flex-wrap gap-2 mb-3"></div>
+                            <div id="parentCalendarGrid"></div>
+                            <div class="small text-muted mt-2"><i class="fas fa-circle-info me-1"></i>Click any date to see subject-level attendance details.</div>
+                            <div class="d-flex flex-wrap gap-3 mt-2 small text-muted">
+                                <span><span class="badge bg-success">&nbsp;</span> Present</span>
+                                <span><span class="badge bg-danger">&nbsp;</span> Absent</span>
+                                <span><span class="badge bg-warning">&nbsp;</span> Late</span>
+                                <span><span class="badge bg-secondary">&nbsp;</span> Weekend / No Class</span>
+                            </div>
+                        </div>
+                        <div class="card-clean p-4">
+                            <h6 class="fw-bold mb-3" data-i18n="par.recent">Recent Attendance &amp; Remarks</h6>
+                            <div id="parentChildDetails"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card-clean p-4 mb-4">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-paper-plane text-primary me-2"></i><span data-i18n="par.submitLeave">Submit Leave for Child</span></h6>
+                            <form id="parentLeaveForm">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6"><label for="pLeaveFrom" class="form-label small fw-semibold" data-i18n="common.from">From</label><input type="date" id="pLeaveFrom" class="form-control form-control-sm" required></div>
+                                    <div class="col-6"><label for="pLeaveTo" class="form-label small fw-semibold" data-i18n="common.to">To</label><input type="date" id="pLeaveTo" class="form-control form-control-sm" required></div>
+                                </div>
+                                <div class="mb-2">
+                                    <label for="pLeaveReason" class="form-label small fw-semibold" data-i18n="common.reason">Reason *</label>
+                                    <textarea id="pLeaveReason" class="form-control form-control-sm" rows="2" placeholder="Reason for absence..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-brand-primary btn-sm rounded-pill px-4 fw-semibold" data-i18n="par.submitLeaveBtn">Submit Leave Request</button>
+                            </form>
+                        </div>
+                        <div class="card-clean p-4">
+                            <h6 class="fw-bold mb-3"><i class="fas fa-clock-rotate-left text-primary me-2"></i><span data-i18n="par.leaveHistory">Child Leave History</span></h6>
+                            <div class="table-responsive">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead class="table-light"><tr><th>Child</th><th>Dates</th><th>Reason</th><th>Status</th></tr></thead>
+                                    <tbody id="parentLeavesBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ==================== QUICK JUMP COMMAND PALETTE ==================== -->
+<div class="modal fade" id="commandPaletteModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cmdPaletteTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content border-0 shadow-lg" style="border-radius:18px;">
+        <div class="modal-body p-3">
+            <h2 id="cmdPaletteTitle" class="visually-hidden">Quick Jump Command Palette</h2>
+            <div class="input-group mb-2">
+                <span class="input-group-text bg-white border-end-0"><i class="fas fa-magnifying-glass text-muted"></i></span>
+                <input type="text" id="cmdSearchInput" class="form-control border-start-0" placeholder="Jump to a view, class, or student..." autocomplete="off" aria-label="Search views, classes, or students" oninput="renderCommandItems()">
+            </div>
+            <div id="cmdItemsList" role="listbox" style="max-height:320px;overflow-y:auto;"></div>
+            <div class="d-flex justify-content-between align-items-center pt-2 mt-2 border-top text-muted" style="font-size:12px;">
+                <span><kbd class="kbd-hint">↑</kbd> <kbd class="kbd-hint">↓</kbd> Navigate &nbsp; <kbd class="kbd-hint">Enter</kbd> Open</span>
+                <span><kbd class="kbd-hint">Esc</kbd> Close</span>
+            </div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== REGISTER STUDENT MODAL ==================== -->
+<div class="modal fade" id="registerStudentModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="registerStudentModalTitle">
+    <div class="modal-dialog"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="registerStudentModalTitle" class="modal-title fw-bold">Register Student &amp; Face Biometric</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="registerStudentForm">
+            <div class="modal-body">
+                <div id="regError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-2"><label for="regName" class="form-label small fw-semibold">Full Name *</label><input type="text" id="regName" class="form-control" required></div>
+                <div class="row g-2 mb-2"><div class="col-6"><label for="regEnrollment" class="form-label small fw-semibold">Enrollment No *</label><input type="text" id="regEnrollment" class="form-control" placeholder="CS501A099" required></div><div class="col-6"><label for="regClassId" class="form-label small fw-semibold">Class *</label><select id="regClassId" class="form-select" required></select></div></div>
+                <div class="row g-2 mb-2"><div class="col-6"><label for="regEmail" class="form-label small fw-semibold">Email</label><input type="email" id="regEmail" class="form-control"></div><div class="col-6"><label for="regPhone" class="form-label small fw-semibold">Phone</label><input type="text" id="regPhone" class="form-control"></div></div>
+                <div class="mb-2">
+                    <label for="regPassword" class="form-label small fw-semibold">Student Portal Password</label>
+                    <div class="input-group">
+                        <input type="password" id="regPassword" class="form-control" placeholder="Leave blank for default: student123" autocomplete="new-password">
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('regPassword', this)" aria-label="Show password" title="Show / Hide password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label for="regImage" class="form-label small fw-semibold">Clear Front-Facing Photo *</label>
+                    <input type="file" id="regImage" class="form-control" accept="image/*" required onchange="previewSelectedImage(this, 'regImagePreview')">
+                    <img id="regImagePreview" class="mt-2 rounded-3 border d-none" style="max-height:110px;object-fit:cover;" alt="Selected student photo preview">
+                    <div class="form-text">Extracts 128-d SFace vector into PostgreSQL.</div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" id="regSubmitBtn" class="btn btn-primary fw-semibold">Register &amp; Encode Face</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+<nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Quick navigation"></nav>
+
+<div id="toastStack" class="toast-stack" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- ==================== STUDENT QUICK-VIEW MODAL ==================== -->
+<div class="modal fade" id="studentQuickViewModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="studentQuickViewModalTitle">
+    <div class="modal-dialog modal-lg"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header">
+            <h5 id="studentQuickViewModalTitle" class="modal-title fw-bold"><i class="fas fa-id-card text-primary me-2"></i>Student Quick-View</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-3 bg-light border mb-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div id="qvAvatar" class="avatar-thumb" style="width:54px;height:54px;font-size:18px;">ST</div>
+                    <div>
+                        <h5 id="qvName" class="fw-bold mb-0">-</h5>
+                        <div id="qvMeta" class="small text-muted">-</div>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <div id="qvPct" class="fs-4 fw-bold text-primary">0%</div>
+                    <div id="qvCounts" class="small text-muted">0 / 0 lectures</div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" id="qvMarkPresentBtn" class="btn btn-sm btn-success fw-semibold" onclick="quickMarkStudentToday('Present')">
+                    <i class="fas fa-check me-1"></i>Present
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-danger fw-semibold" onclick="quickMarkStudentToday('Absent')">
+                    <i class="fas fa-xmark me-1"></i>Absent
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-semibold" onclick="quickMarkStudentToday('Late')">
+                    <i class="fas fa-clock me-1"></i>Late
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-info fw-semibold" onclick="quickMarkStudentToday('Excused')">
+                    <i class="fas fa-file-circle-check me-1"></i>Excused
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill ms-auto fw-semibold" onclick="openEditStudentFromQuickView()">
+                    <i class="fas fa-pen me-1"></i>Edit / Face Photo
+                </button>
+            </div>
+
+            <form id="qvRemarkForm" class="input-group input-group-sm mb-3">
+                <select id="qvRemarkType" class="form-select" style="max-width:140px;" aria-label="Remark type">
+                    <option value="general">General</option>
+                    <option value="appreciation">Appreciation</option>
+                    <option value="academic">Academic</option>
+                    <option value="discipline">Discipline</option>
+                </select>
+                <input type="text" id="qvRemarkText" class="form-control" placeholder="Add a quick remark for student &amp; parent..." aria-label="Remark text" required>
+                <button class="btn btn-primary fw-semibold" type="submit">Post Remark</button>
+            </form>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <h6 class="fw-bold small text-uppercase text-muted">Recent Attendance</h6>
+                    <div id="qvHistory" style="max-height:200px;overflow-y:auto;"></div>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="fw-bold small text-uppercase text-muted">Faculty Remarks</h6>
+                    <div id="qvRemarks" style="max-height:200px;overflow-y:auto;"></div>
+                </div>
+            </div>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== PROFILE & PASSWORD MODAL ==================== -->
+<div class="modal fade" id="profileModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-dialog"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="profileModalTitle" class="modal-title fw-bold"><i class="fas fa-user-shield text-primary me-2"></i>Profile &amp; Security</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body">
+            <div class="p-3 rounded-3 bg-light border mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div id="profName" class="fw-bold fs-6">-</div>
+                        <div id="profEmail" class="small text-muted">-</div>
+                    </div>
+                    <span id="profRole" class="badge bg-primary text-uppercase">ROLE</span>
+                </div>
+                <div id="profExtra" class="small text-muted mt-2"></div>
+            </div>
+            <h6 class="fw-bold mb-2">Edit Profile</h6>
+            <form id="editProfileForm" class="mb-3 pb-3 border-bottom">
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label for="profEditName" class="form-label small fw-semibold">Full Name</label><input type="text" id="profEditName" class="form-control form-control-sm" required></div>
+                    <div class="col-6"><label for="profEditPhone" class="form-label small fw-semibold">Phone</label><input type="text" id="profEditPhone" class="form-control form-control-sm"></div>
+                </div>
+                <button type="submit" id="profSaveBtn" class="btn btn-sm btn-brand-primary rounded-pill px-3 fw-semibold">Save Profile</button>
+            </form>
+            <h6 class="fw-bold mb-2">Change Password</h6>
+            <div id="pwError" class="alert alert-danger py-2 small d-none" role="alert"></div>
+            <form id="changePasswordForm">
+                <div class="mb-2">
+                    <label for="pwCurrent" class="form-label small fw-semibold">Current Password</label>
+                    <div class="input-group">
+                        <input type="password" id="pwCurrent" class="form-control" autocomplete="current-password" required>
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('pwCurrent', this)" aria-label="Show current password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <label for="pwNew" class="form-label small fw-semibold">New Password (min 6 chars)</label>
+                    <div class="input-group">
+                        <input type="password" id="pwNew" class="form-control" minlength="6" autocomplete="new-password" required>
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('pwNew', this)" aria-label="Show new password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="pwConfirm" class="form-label small fw-semibold">Confirm New Password</label>
+                    <div class="input-group">
+                        <input type="password" id="pwConfirm" class="form-control" minlength="6" autocomplete="new-password" required>
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('pwConfirm', this)" aria-label="Show confirm password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+                <button type="submit" id="pwSubmitBtn" class="btn btn-primary w-100 fw-semibold"><i class="fas fa-key me-1"></i>Update Password</button>
+            </form>
+        </div>
+    </div></div>
+</div>
+
+<!-- ==================== PHASE 4: MANAGEMENT MODALS ==================== -->
+
+<!-- Add / Edit Class Modal -->
+<div class="modal fade" id="classModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="classModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="classModalTitle" class="modal-title fw-bold">Add Class</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="classModalForm">
+            <input type="hidden" id="clsEditId">
+            <div class="modal-body">
+                <div id="clsModalErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-3"><label for="clsModalName" class="form-label small fw-semibold">Class / Program Name *</label><input type="text" id="clsModalName" class="form-control" placeholder="e.g. BCA, BBA, Computer Science" required></div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label for="clsModalSection" class="form-label small fw-semibold">Section</label><input type="text" id="clsModalSection" class="form-control" placeholder="e.g. A" list="sectionDatalist" maxlength="10"><datalist id="sectionDatalist"><option value="A"><option value="B"><option value="C"><option value="D"></datalist></div>
+                    <div class="col-6"><label for="clsModalSem" class="form-label small fw-semibold">Semester</label><select id="clsModalSem" class="form-select"><option value="">— None —</option><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option><option value="5">Semester 5</option><option value="6">Semester 6</option><option value="7">Semester 7</option><option value="8">Semester 8</option></select></div>
+                </div>
+                <div class="mb-1"><label for="clsModalCode" class="form-label small fw-semibold">Short Code (optional)</label><input type="text" id="clsModalCode" class="form-control" placeholder="e.g. BCA-5A"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" id="clsModalSaveBtn" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Save Class</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Add / Edit Subject Modal -->
+<div class="modal fade" id="subjectModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="subjectModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="subjectModalTitle" class="modal-title fw-bold">Add Subject</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="subjectModalForm">
+            <input type="hidden" id="subEditId">
+            <div class="modal-body">
+                <div id="subModalErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-3"><label for="subModalName" class="form-label small fw-semibold">Subject Name *</label><input type="text" id="subModalName" class="form-control" placeholder="e.g. Data Structures" required></div>
+                <div class="mb-3"><label for="subModalCode" class="form-label small fw-semibold">Subject Code</label><input type="text" id="subModalCode" class="form-control" placeholder="e.g. CS501"></div>
+                <div class="mb-3"><label for="subModalClassId" class="form-label small fw-semibold">Class &amp; Semester *</label><select id="subModalClassId" class="form-select" required></select></div>
+                <div class="mb-1"><label for="subModalTeacherId" class="form-label small fw-semibold">Assigned Faculty</label><select id="subModalTeacherId" class="form-select"></select></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" id="subModalSaveBtn" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Save Subject</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Add / Edit Timetable Slot Modal -->
+<div class="modal fade" id="timetableModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="timetableModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="timetableModalTitle" class="modal-title fw-bold">Add Timetable Slot</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="timetableModalForm">
+            <input type="hidden" id="ttEditId">
+            <div class="modal-body">
+                <div id="ttModalErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="row g-2 mb-3">
+                    <div class="col-12"><label for="ttClassId" class="form-label small fw-semibold">Class &amp; Semester *</label><select id="ttClassId" class="form-select" required></select></div>
+                    <div class="col-12"><label for="ttSubjectId" class="form-label small fw-semibold">Subject *</label><select id="ttSubjectId" class="form-select" required></select></div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6"><label for="ttDay" class="form-label small fw-semibold">Day *</label><select id="ttDay" class="form-select" required><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option></select></div>
+                    <div class="col-md-6"><label for="ttRoom" class="form-label small fw-semibold">Room / Lab</label><input type="text" id="ttRoom" class="form-control" placeholder="e.g. Lab 2 / 301"></div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6"><label for="ttStart" class="form-label small fw-semibold">Start Time *</label><input type="time" id="ttStart" class="form-control" value="09:00" required></div>
+                    <div class="col-6"><label for="ttEnd" class="form-label small fw-semibold">End Time *</label><input type="time" id="ttEnd" class="form-control" value="10:00" required></div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" id="ttModalSaveBtn" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Save Slot</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Edit Remark Modal -->
+<div class="modal fade" id="remarkEditModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="remarkEditModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="remarkEditModalTitle" class="modal-title fw-bold">Edit Remark</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="remarkEditForm">
+            <input type="hidden" id="remEditId">
+            <div class="modal-body">
+                <div class="mb-3"><label for="remEditType" class="form-label small fw-semibold">Category</label><select id="remEditType" class="form-select"><option value="general">General</option><option value="academic">Academic</option><option value="appreciation">Appreciation</option><option value="discipline">Discipline</option></select></div>
+                <div class="mb-1"><label for="remEditText" class="form-label small fw-semibold">Remark *</label><textarea id="remEditText" class="form-control" rows="3" required></textarea></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Update Remark</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Add / Edit Faculty & Admin Modal -->
+<div class="modal fade" id="userModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="userModalTitle" class="modal-title fw-bold">Add Faculty / Admin</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="userModalForm">
+            <input type="hidden" id="usrEditId">
+            <div class="modal-body">
+                <div id="usrModalErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-3"><label for="usrModalName" class="form-label small fw-semibold">Full Name *</label><input type="text" id="usrModalName" class="form-control" required></div>
+                <div class="mb-3"><label for="usrModalEmail" class="form-label small fw-semibold">Email Address *</label><input type="email" id="usrModalEmail" class="form-control" required></div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label for="usrModalRole" class="form-label small fw-semibold">Role *</label><select id="usrModalRole" class="form-select"><option value="teacher">Teacher</option><option value="admin">Admin</option></select></div>
+                    <div class="col-6" id="usrStatusWrap"><label for="usrModalStatus" class="form-label small fw-semibold">Status</label><select id="usrModalStatus" class="form-select"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label for="usrModalDept" class="form-label small fw-semibold">Department</label><input type="text" id="usrModalDept" class="form-control" placeholder="e.g. Computer Science"></div>
+                    <div class="col-6"><label for="usrModalPhone" class="form-label small fw-semibold">Phone</label><input type="text" id="usrModalPhone" class="form-control"></div>
+                </div>
+                <div class="mb-1">
+                    <label for="usrModalPass" id="usrModalPassLabel" class="form-label small fw-semibold">Password *</label>
+                    <div class="input-group">
+                        <input type="password" id="usrModalPass" class="form-control" minlength="6" autocomplete="new-password" placeholder="Min 6 characters">
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('usrModalPass', this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" id="usrModalSaveBtn" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Save Account</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Add Department Modal -->
+<div class="modal fade" id="deptModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="deptModalTitle">
+    <div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="deptModalTitle" class="modal-title fw-bold">Add Department</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="deptModalForm">
+            <div class="modal-body">
+                <div id="deptModalErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-3"><label for="deptModalName" class="form-label small fw-semibold">Department Name *</label><input type="text" id="deptModalName" class="form-control" placeholder="e.g. Information Tech" required></div>
+                <div class="mb-1"><label for="deptModalCode" class="form-label small fw-semibold">Short Code</label><input type="text" id="deptModalCode" class="form-control" placeholder="e.g. IT"></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Save</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Add Parent Modal -->
+<div class="modal fade" id="parentModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="parentModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="parentModalTitle" class="modal-title fw-bold">Add Parent / Guardian</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="parentModalForm">
+            <div class="modal-body">
+                <div id="parModalErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-3"><label for="parModalName" class="form-label small fw-semibold">Full Name *</label><input type="text" id="parModalName" class="form-control" required></div>
+                <div class="row g-2 mb-3">
+                    <div class="col-md-7"><label for="parModalEmail" class="form-label small fw-semibold">Email *</label><input type="email" id="parModalEmail" class="form-control" required></div>
+                    <div class="col-md-5"><label for="parModalPhone" class="form-label small fw-semibold">Phone</label><input type="text" id="parModalPhone" class="form-control"></div>
+                </div>
+                <div class="mb-1">
+                    <label for="parModalPass" class="form-label small fw-semibold">Initial Password</label>
+                    <div class="input-group">
+                        <input type="password" id="parModalPass" class="form-control" minlength="6" autocomplete="new-password" placeholder="Leave blank for default: parent123">
+                        <button type="button" class="btn btn-outline-secondary pw-toggle-btn" onclick="togglePasswordVisibility('parModalPass', this)" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Create Parent</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- Link Parent to Student Modal -->
+<div class="modal fade" id="linkParentModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="linkParentModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="linkParentModalTitle" class="modal-title fw-bold">Link Child to Parent</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="linkParentForm">
+            <div class="modal-body">
+                <div class="mb-3"><label for="linkParentId" class="form-label small fw-semibold">Parent *</label><select id="linkParentId" class="form-select" required></select></div>
+                <div class="mb-3"><label for="linkStudentSearch" class="form-label small fw-semibold">Find Student *</label><input type="text" id="linkStudentSearch" class="form-control form-control-sm mb-1" placeholder="Type name or enrollment..." oninput="populateLinkStudentOptions()"><select id="linkStudentId" class="form-select" required></select></div>
+                <div class="mb-1"><label for="linkRelation" class="form-label small fw-semibold">Relation *</label><select id="linkRelation" class="form-select"><option>Father</option><option>Mother</option><option>Guardian</option></select></div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-success rounded-pill px-4 fw-semibold"><i class="fas fa-link me-1"></i>Link Child</button></div>
+        </form>
+    </div></div>
+</div>
+
+<!-- ==================== PHASE 5: EDIT STUDENT / FACE RE-ENROLL / REVIEW LEAVE / DAY DETAIL ==================== -->
+<div class="modal fade" id="editStudentModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="editStudentModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h5 id="editStudentModalTitle" class="modal-title fw-bold">Edit Student &amp; Face Biometric</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="editStudentForm">
+            <input type="hidden" id="editStId">
+            <div class="modal-body">
+                <div id="editStErr" class="alert alert-danger py-2 small d-none" role="alert"></div>
+                <div class="mb-2"><label for="editStName" class="form-label small fw-semibold">Full Name *</label><input type="text" id="editStName" class="form-control" required></div>
+                <div class="row g-2 mb-2">
+                    <div class="col-6"><label for="editStEnrollment" class="form-label small fw-semibold">Enrollment No *</label><input type="text" id="editStEnrollment" class="form-control" required></div>
+                    <div class="col-6"><label for="editStClassId" class="form-label small fw-semibold">Class *</label><select id="editStClassId" class="form-select" required></select></div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6"><label for="editStEmail" class="form-label small fw-semibold">Email</label><input type="email" id="editStEmail" class="form-control"></div>
+                    <div class="col-6"><label for="editStPhone" class="form-label small fw-semibold">Phone</label><input type="text" id="editStPhone" class="form-control"></div>
+                </div>
+                <div class="p-3 rounded-3 bg-light border">
+                    <label for="editStFaceFile" class="form-label small fw-semibold mb-1"><i class="fas fa-camera text-success me-1"></i>Enroll / Update Face Photo (optional)</label>
+                    <input type="file" id="editStFaceFile" class="form-control form-control-sm" accept="image/*" onchange="previewSelectedImage(this, 'editStFacePreview')">
+                    <img id="editStFacePreview" class="mt-2 rounded-3 border d-none" style="max-height:110px;object-fit:cover;" alt="Face photo preview">
+                    <div class="form-text">Upload a clear front-facing photo to generate/update their 128-d vector without losing attendance history.</div>
+                </div>
+            </div>
+            <div class="modal-footer"><button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" id="editStSaveBtn" class="btn btn-brand-primary rounded-pill px-4 fw-semibold">Save Changes</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="reviewLeaveModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="reviewLeaveModalTitle">
+    <div class="modal-dialog modal-dialog-centered modal-sm"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h6 id="reviewLeaveModalTitle" class="modal-title fw-bold">Review Leave</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <form id="reviewLeaveForm">
+            <input type="hidden" id="revLeaveId">
+            <input type="hidden" id="revLeaveStatus">
+            <div class="modal-body">
+                <div id="revLeaveSummary" class="small text-muted mb-2"></div>
+                <label for="revLeaveRemarks" class="form-label small fw-semibold">Remarks (optional)</label>
+                <textarea id="revLeaveRemarks" class="form-control form-control-sm" rows="2" placeholder="Visible to student &amp; parent..."></textarea>
+            </div>
+            <div class="modal-footer gap-2"><button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button><button type="submit" id="revLeaveSaveBtn" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold">Confirm</button></div>
+        </form>
+    </div></div>
+</div>
+
+<div class="modal fade" id="dayDetailModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dayDetailModalTitle">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content" style="border-radius:18px;">
+        <div class="modal-header"><h6 id="dayDetailModalTitle" class="modal-title fw-bold">Attendance Details</h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div id="dayDetailModalBody" class="modal-body"></div>
+    </div></div>
+</div>
+
+<!-- ==================== REUSABLE CONFIRMATION MODAL ==================== -->
+<div class="modal fade" id="confirmActionModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow-lg" style="border-radius:18px;">
+            <div class="modal-header border-0 pb-0 pt-4 px-4">
+                <h6 id="confirmModalTitle" class="modal-title fw-bold">Confirm Action</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="confirmModalBody" class="modal-body px-4 py-3 small text-muted">Are you sure?</div>
+            <div class="modal-footer border-0 pt-0 pb-3 px-4 gap-2">
+                <button type="button" id="confirmModalCancel" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" id="confirmModalOk" class="btn btn-sm btn-danger rounded-pill px-3 fw-semibold">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

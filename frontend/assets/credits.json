@@ -1,0 +1,72 @@
+[
+ {
+  "file": "frontend/assets/christ-university-focus-group-6.jpg",
+  "media": "image",
+  "ref": "openverse:a92a9ae3-5059-4154-8628-a1cbe1afdf9c",
+  "title": "Christ University focus group 6",
+  "creator": "NSaad (WMF)",
+  "creatorUrl": "https://commons.wikimedia.org/wiki/User:NSaad_(WMF)",
+  "date": null,
+  "license": "CC BY-SA 4.0",
+  "licenseCode": "by-sa",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=67092238",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Christ_University_focus_group_6.jpg/1280px-Christ_University_focus_group_6.jpg",
+  "width": 1280,
+  "height": 853,
+  "bytes": 272969,
+  "credit": "\"Christ University focus group 6\" by NSaad (WMF), CC BY-SA 4.0, via Wikimedia Commons",
+  "notes": [
+   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+  ],
+  "saved": "2026-12-24T10:08:02.401Z"
+ },
+ {
+  "file": "frontend/assets/students-in-a-university-classroom-in-tennessee.jpg",
+  "media": "image",
+  "ref": "openverse:9bd723fb-3a50-4ec4-933a-2bb13d2f41ad",
+  "title": "Students in a university classroom in Tennessee 05",
+  "creator": "Harrison Keely",
+  "creatorUrl": "https://commons.wikimedia.org/wiki/User:Hkeely",
+  "date": null,
+  "license": "CC BY 4.0",
+  "licenseCode": "by",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=164182624",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Students_in_a_university_classroom_in_Tennessee_05.jpg/1280px-Students_in_a_university_classroom_in_Tennessee_05.jpg",
+  "width": 1280,
+  "height": 796,
+  "bytes": 231189,
+  "credit": "\"Students in a university classroom in Tennessee 05\" by Harrison Keely, CC BY 4.0, via Wikimedia Commons",
+  "notes": [],
+  "saved": "2026-12-24T10:08:08.861Z"
+ },
+ {
+  "file": "frontend/assets/hindi-wikimedia-workshop-at-pgdav-college.jpg",
+  "media": "image",
+  "ref": "openverse:06019c79-6057-4f35-97e3-43b71edf1b30",
+  "title": "Hindi Wikimedia workshop at PGDAV college",
+  "creator": "हिंदुस्थान वासी",
+  "creatorUrl": "https://commons.wikimedia.org/wiki/User:%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8_%E0%A4%B5%E0%A4%BE%E0%A4%B8%E0%A5%80",
+  "date": null,
+  "license": "CC BY-SA 4.0",
+  "licenseCode": "by-sa",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "creditRequired": true,
+  "page": "https://commons.wikimedia.org/w/index.php?curid=86322054",
+  "via": "Wikimedia Commons",
+  "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Hindi_Wikimedia_workshop_at_PGDAV_college.jpg/1280px-Hindi_Wikimedia_workshop_at_PGDAV_college.jpg",
+  "width": 1280,
+  "height": 960,
+  "bytes": 274135,
+  "credit": "\"Hindi Wikimedia workshop at PGDAV college\" by हिंदुस्थान वासी, CC BY-SA 4.0, via Wikimedia Commons",
+  "notes": [
+   "Share-alike: an altered version (recoloured, combined with other pictures) must be shared under the same licence."
+  ],
+  "saved": "2026-12-24T10:09:20.628Z"
+ }
+]

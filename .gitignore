@@ -1,0 +1,55 @@
+# Python artifacts & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.pytest_cache/
+
+# Rust build artifacts
+rust_gateway/target/
+
+# Environment variables & local secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Uploaded student photos & test face images (keep folder structure & .htaccess)
+uploads/profiles/*
+!uploads/profiles/.gitkeep
+student_face_system/uploads/*
+!student_face_system/uploads/.gitkeep
+!student_face_system/uploads/.htaccess
+student_face_system/face1.jpg
+student_face_system/face_dup.jpg
+
+# Local dev scratch scripts
+student_face_system/scratch/
+
+# Legacy PHP/MySQL archive & reference folders
+# (not served by active stack; contain duplicate ONNX models & student photos)
+/Main Techmanjari Final/
+/inspration/
+/sample_database.sql
+/SECURITY_AUDIT_AND_REMEDIATION_PLAN.md
+
+# System, IDE & log files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+Main Techmanjari/logs/*.log
+!Main Techmanjari/logs/.htaccess
